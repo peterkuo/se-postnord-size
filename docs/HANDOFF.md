@@ -48,3 +48,11 @@
 
 - **GH 首發**：交由 GH 發布員單線建立 GitHub 倉、推送、啟用 Pages 與投遞 `directory-queue`。
 - **未來摘 Beta 轉正式版前**：補齊全 18 語介面文案並依 `PERSONA-QA.md` 實機複核。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T15:31:21.647Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/se-postnord-size（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/se-postnord-size/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs se-postnord-size --sync --queue` 投遞至 `webApps` 待合批收錄。
