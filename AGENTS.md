@@ -22,4 +22,7 @@
 
 ## 本專案特有需求
 
-由接手 AI 依需求填入。
+- **分類與適用地區**：本專案為 **(A) 類硬法規／硬格式地區限定 App**，僅適用 **瑞典（Sweden，`data-region="SE"`）** PostNord 國內郵件與包裹費率規範（2025–2026）。
+- **語言規則（`R127` + Beta 豁免）**：Beta 期 UI 採雙語 `[sv, en]`（首選不支援回退 `en`），`<select id="language">` 強制收進「？」彈窗頂端，維持手機頂列單行 `≤ 56px`；摘 `Beta` 轉正式版前須補齊全 18 語 UI，公開清單 `tools/directory-names.json` 已先補齊 18 語。
+- **法規常數與跨期警示（`R130`）**：`calc.js` 導出 `LAW_META`（`region: 'SE'`、`taxYear: '2025-2026'`、`reviewDue: '2026-12-31'`），採 `Date.UTC()` 比對是否逾期並於逾期時顯示低調黃色警示條 `#rateReviewBanner`（仍保持開放試算）；金額採整數 öre、尺寸採整數 mm 計算零尾差。
+- **雙導流按鈕（`R110` + `R053`）**：`#moreApps` 置於「？」底部；本工具屬純個人試算工具，`#share` 收進「？」頂端。

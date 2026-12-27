@@ -1,12 +1,12 @@
 {
-  "name": "se-postnord-size",
-  "short_name": "se-postnord-size",
+  "name": "PostNord SE Size & Rate",
+  "short_name": "PostNord SE",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
   "icons": [
     {
       "src": "./icons/app-192.png",

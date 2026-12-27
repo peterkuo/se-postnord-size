@@ -9,6 +9,7 @@ import { isAllowedPreviewFile } from './preview.mjs';
 import { validateDirectoryNames } from './directory-names.mjs';
 
 const { messages, detectLanguage } = createRequire(import.meta.url)('../locales.js');
+const calc = createRequire(import.meta.url)('../calc.js');
 const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n');
 
 test('manual update instructions require a visible update control', () => {
@@ -19,17 +20,65 @@ test('manual update instructions require a visible update control', () => {
   assert.doesNotMatch(read('offline.html'), /data-text="(?:updates|browserUpdates|downloadHelp)"/);
 });
 
-test('18 languages, complete labels and primary language fallback', () => {
-  assert.equal(Object.keys(messages).length,18);
+test('(A) SE region-locked UI supports sv and en with safe fallback', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['en', 'sv']);
   for (const [lang, t] of Object.entries(messages)) {
-    assert.equal(detectLanguage([lang]),lang);
-    for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(),lang+' '+field);
-    for (const [,field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field],field);
+    assert.equal(detectLanguage([lang]), lang);
+    for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(), lang + ' ' + field);
+    for (const [, field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field], lang + ' missing ' + field);
   }
-  assert.equal(detectLanguage(['pl-PL','pt-BR']),'en');
-  assert.equal(detectLanguage(['zh-Hant-CN']),'zh-TW');
-  assert.equal(detectLanguage(['zh-Hans-HK']),'zh-CN');
-  assert.equal(detectLanguage([], 'fr-CA'),'fr');
+  assert.equal(detectLanguage(['sv-SE']), 'sv');
+  assert.equal(detectLanguage(['pl-PL', 'sv-SE']), 'en');
+  assert.equal(detectLanguage(['zh-TW']), 'en');
+  assert.equal(detectLanguage([], 'sv-FI'), 'sv');
+  const html = read('index.html');
+  assert.match(html, /<html\b[^>]*\bdata-region="SE"/);
+  assert.match(html, /<dialog\b[\s\S]*?id="language"[\s\S]*?<\/dialog>/);
+  assert.doesNotMatch(html.replace(/<dialog\b[\s\S]*?<\/dialog>/, ''), /id="language"/);
+});
+
+test('LAW_META and PostNord SE integer öre / mm boundary calculations', () => {
+  assert.equal(calc.LAW_META.region, 'SE');
+  for (const key of ['region', 'taxYear', 'effectiveFrom', 'reviewDue', 'authority', 'officialUrl']) {
+    assert.ok(String(calc.LAW_META[key] || '').trim(), 'LAW_META.' + key);
+  }
+  assert.equal(calc.isRateReviewDue(Date.UTC(2026, 11, 27, 12, 0, 0)), false);
+  assert.equal(calc.isRateReviewDue(Date.UTC(2027, 0, 1, 0, 0, 0)), true);
+
+  // 45g C5 envelope -> 22 kr (1 stamp), fits mailbox
+  const env = calc.evaluateShipment({ weightGrams: 45, lengthCm: 22.9, widthCm: 16.2, heightCm: 0.8, shape: 'box', channel: 'online' });
+  assert.equal(env.fitsMailbox, true);
+  assert.equal(env.isBulky, false);
+  assert.equal(env.services[0].totalOre, 2200);
+  assert.equal(env.services[0].stamps, 1);
+
+  // 420g book 3.5 cm -> >3cm Skrymmande, Brev 88 kr (4 stamps), Skicka hem 69 kr cheaper
+  const book = calc.evaluateShipment({ weightGrams: 420, lengthCm: 24, widthCm: 17, heightCm: 3.5, shape: 'box', channel: 'online' });
+  assert.equal(book.fitsMailbox, false);
+  assert.equal(book.isBulky, true);
+  assert.equal(book.services[0].totalOre, 8800);
+  assert.equal(book.services[1].totalOre, 6900);
+  assert.equal(book.recommended.id, 'tracked');
+
+  // Contract bulky toggle adds exact +2200 öre (+22 kr)
+  const bookBulky = calc.evaluateShipment({ weightGrams: 420, lengthCm: 24, widthCm: 17, heightCm: 3.5, shape: 'box', channel: 'online', includeBulkyFee: true });
+  assert.equal(bookBulky.services[0].totalOre, 11000);
+  assert.equal(bookBulky.services[0].stamps, 5);
+
+  // 2000g Brev exact boundary -> 154 kr (7 stamps)
+  const maxBrev = calc.evaluateShipment({ weightGrams: 2000, lengthCm: 30, widthCm: 20, heightCm: 2, shape: 'box', channel: 'online' });
+  assert.equal(maxBrev.services[0].eligible, true);
+  assert.equal(maxBrev.services[0].totalOre, 15400);
+
+  // Poster tube 850g 65x8x8 -> Särskild hantering +125 kr online (105+125=230 kr) / +215 kr ombud (115+215=330 kr)
+  const tube = calc.evaluateShipment({ weightGrams: 850, lengthCm: 65, widthCm: 8, heightCm: 8, shape: 'tube', channel: 'online' });
+  assert.equal(tube.needsSpecialHandling, true);
+  assert.equal(tube.services[2].totalOre, 23000);
+  assert.equal(tube.services[3].totalOre, 33000);
+
+  // Over 20 kg -> no standard service eligible
+  const heavy = calc.evaluateShipment({ weightGrams: 20001, lengthCm: 40, widthCm: 30, heightCm: 20, shape: 'box', channel: 'online' });
+  assert.equal(heavy.recommended, null);
 });
 
 test('one portable file with same version and full license', () => {
@@ -107,9 +156,9 @@ test('Help distinguishes browser and installed updates from fixed offline files'
     assert.ok(t.updates.includes(t.checkUpdate) && t.downloadHelp.includes('HTML'));
     assert.ok(t.updates && t.browserUpdates && t.updates !== t.browserUpdates && t.fixedVersion.includes('HTML'));
   }
-  assert.equal(messages['zh-TW'].checkUpdate,'檢查更新並安裝');
+  assert.equal(messages.sv.checkUpdate,'Sök efter uppdateringar och installera');
   assert.match(page, /<dialog\b(?:(?!<\/dialog>)[\s\S])*id="update"/);
-  assert.match(messages['zh-TW'].fixedVersion, /即使連網也不會自動更新/);
+  assert.match(messages.sv.fixedVersion, /aldrig sig själv/);
 });
 
 test('a download keeps the blank HTML for the displayed release', async () => {
@@ -200,13 +249,10 @@ test('reserve extra space below the top inset', () => {
   assert.match(css, /--top-gap:\s*[1-9]\d*px/);
 });
 
-test('localized public directory names', t => {
+test('localized public directory names (all 18 languages)', () => {
   const names = JSON.parse(read('tools/directory-names.json'));
-  assert.deepEqual(Object.keys(names).sort(), Object.keys(messages).sort());
-  if (Object.values(names).every(name => name === '')) {
-    return t.skip('Starter only. Fill all 18 names in tools/directory-names.json before publishing.');
-  }
-  validateDirectoryNames(names);
+  assert.equal(Object.keys(names).length, 18);
+  validateDirectoryNames(names, 'se-postnord-size');
 });
 
 test('browser launches advance independently from installed windows, including offline retries',async()=>{

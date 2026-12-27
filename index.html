@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="SE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="se-postnord-size — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="PostNord Sweden domestic Brev (50 g – 2 kg, >3 cm bulky check) and Skicka Direkt parcel weight &amp; dimension rate calculator. 100% offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="se-postnord-size">
-  <meta property="og:description" content="se-postnord-size — a simple offline counter for phones, tablets and desktops.">
-  <title>se-postnord-size</title>
+  <meta property="og:title" content="PostNord SE Size &amp; Rate">
+  <meta property="og:description" content="Check PostNord Sweden domestic letter (Brev, >3 cm bulky) and Skicka Direkt parcel size limits and 2025–2026 tariffs offline.">
+  <title>PostNord SE Size &amp; Rate</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -25,28 +26,282 @@
 </head>
 <body>
   <main>
-    <header>
-      <strong dir="ltr">se-postnord-size</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <header class="app-header">
+      <div class="brand">
+        <strong data-text="appTitle">PostNord SE Size &amp; Rate</strong>
+        <span class="region-pill" dir="ltr">SE</span>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Rules" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="rateReviewBanner" class="review-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="0.8"/></svg>
+      <span data-text="reviewBannerText"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="panelCalc" data-text="tabCalc">Size &amp; Rate</button>
+      <button id="tabCompare" type="button" role="tab" aria-selected="false" aria-controls="panelCompare" data-text="tabCompare">Compare &amp; Limits</button>
+      <button id="tabTariffs" type="button" role="tab" aria-selected="false" aria-controls="panelTariffs" data-text="tabTariffs">Tariffs</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelCalc" class="panel left-col is-active" aria-labelledby="tabCalc">
+        <div class="card mobile-summary" aria-live="polite">
+          <div class="ms-top">
+            <span id="msService" class="ms-service"></span>
+            <strong id="msPrice" class="ms-price tabular" dir="ltr"></strong>
+          </div>
+          <div class="ms-bottom">
+            <span id="msStatus" class="status-pill"></span>
+            <button id="jumpCompareBtn" type="button" class="link-btn" data-text="recCompareLink">See all 4 options →</button>
+          </div>
+        </div>
+
+        <div class="card input-card">
+          <div class="field-block">
+            <div class="block-head">
+              <span class="block-label" data-text="presetsLabel">Real-world examples</span>
+              <span class="region-sub" data-text="regionTag">Sweden Domestic (2025–2026)</span>
+            </div>
+            <div class="preset-strip" role="group" aria-label="Presets">
+              <button type="button" class="preset-chip is-selected" data-preset="book" data-text="presetBook">Book 420 g (&gt;3 cm)</button>
+              <button type="button" class="preset-chip" data-preset="envelope" data-text="presetEnvelope">C5 Letter 45 g</button>
+              <button type="button" class="preset-chip" data-preset="shoebox" data-text="presetShoebox">Shoebox 1.4 kg</button>
+              <button type="button" class="preset-chip" data-preset="poster" data-text="presetPoster">Poster tube 850 g</button>
+              <button type="button" class="preset-chip" data-preset="moving" data-text="presetMoving">Moving box 12 kg</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="weight-head">
+              <label for="weightInput" class="block-label" data-text="weightLabel">Weight</label>
+              <div class="unit-switch" role="group" aria-label="Weight unit">
+                <button id="unitG" type="button" class="seg-mini is-selected" data-text="unitG">g</button>
+                <button id="unitKg" type="button" class="seg-mini" data-text="unitKg">kg</button>
+              </div>
+            </div>
+            <div class="weight-input-wrap">
+              <input id="weightInput" type="text" inputmode="decimal" size="1" autocomplete="off" value="420" dir="ltr">
+              <span id="weightUnitSuffix" class="unit-suffix" dir="ltr">g</span>
+            </div>
+            <div class="quick-weights" role="group" aria-label="Quick weights">
+              <button type="button" class="qw-btn" data-grams="50" dir="ltr">50 g</button>
+              <button type="button" class="qw-btn" data-grams="100" dir="ltr">100 g</button>
+              <button type="button" class="qw-btn" data-grams="250" dir="ltr">250 g</button>
+              <button type="button" class="qw-btn" data-grams="500" dir="ltr">500 g</button>
+              <button type="button" class="qw-btn" data-grams="1000" dir="ltr">1 kg</button>
+              <button type="button" class="qw-btn" data-grams="2000" dir="ltr">2 kg</button>
+              <button type="button" class="qw-btn" data-grams="5000" dir="ltr">5 kg</button>
+              <button type="button" class="qw-btn" data-grams="10000" dir="ltr">10 kg</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <span class="block-label" data-text="dimsLabel">Dimensions (cm) — auto-sorted L × W × T</span>
+            <div class="dim-grid">
+              <label class="dim-field">
+                <span data-text="dimL">Length</span>
+                <div class="dim-box">
+                  <input id="dimLength" type="text" inputmode="decimal" size="1" autocomplete="off" value="24" dir="ltr">
+                  <span dir="ltr">cm</span>
+                </div>
+              </label>
+              <label class="dim-field">
+                <span data-text="dimW">Width</span>
+                <div class="dim-box">
+                  <input id="dimWidth" type="text" inputmode="decimal" size="1" autocomplete="off" value="17" dir="ltr">
+                  <span dir="ltr">cm</span>
+                </div>
+              </label>
+              <label class="dim-field">
+                <span data-text="dimH">Thickness</span>
+                <div class="dim-box">
+                  <input id="dimHeight" type="text" inputmode="decimal" size="1" autocomplete="off" value="3.5" dir="ltr">
+                  <span dir="ltr">cm</span>
+                </div>
+              </label>
+            </div>
+            <div class="dim-metrics tabular" dir="ltr">
+              <span><span data-text="sumLabel">L + W + T</span>: <strong id="sumValue">44.5 cm</strong> / 90 cm</span>
+              <span><span data-text="girthLabel">L + 2(W + T)</span>: <strong id="girthValue">65 cm</strong> / 300 cm</span>
+            </div>
+          </div>
+
+          <div class="options-grid">
+            <div class="field-block">
+              <span class="block-label" data-text="shapeLabel">Package shape</span>
+              <div class="seg-pair" role="group">
+                <button id="shapeBox" type="button" class="seg-btn is-selected" data-text="shapeBox">Envelope / Box</button>
+                <button id="shapeTube" type="button" class="seg-btn" data-text="shapeTube">Roll / Tube</button>
+              </div>
+            </div>
+            <div class="field-block">
+              <span class="block-label" data-text="channelLabel">Booking channel</span>
+              <div class="seg-pair" role="group">
+                <button id="chanOnline" type="button" class="seg-btn is-selected" data-text="channelOnline">Skicka Direkt (Online)</button>
+                <button id="chanOmbud" type="button" class="seg-btn" data-text="channelOmbud">At Ombud (Agent)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-opts-row">
+            <label class="bulky-check">
+              <input id="bulkyFeeToggle" type="checkbox">
+              <span data-text="bulkyToggle">Add legacy/contract &gt;3 cm bulky fee (+22 kr / 1 stamp)</span>
+            </label>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Reset to example</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="right-col">
+        <div class="desk-tabs" role="tablist" aria-label="Result view">
+          <button id="deskTabCompare" type="button" role="tab" aria-selected="true" aria-controls="panelCompare" data-text="tabCompare">Compare &amp; Limits</button>
+          <button id="deskTabTariffs" type="button" role="tab" aria-selected="false" aria-controls="panelTariffs" data-text="tabTariffs">Tariffs</button>
+        </div>
+
+        <section id="panelCompare" class="panel" aria-labelledby="tabCompare">
+          <div class="print-only-header">
+            <h1 data-text="printHeading">PostNord SE Shipment Size &amp; Rate Sheet</h1>
+            <p id="printSpecsLine" class="tabular"></p>
+            <p class="print-meta" data-text="printGenerated"></p>
+          </div>
+
+          <div class="card hero-card" aria-live="polite">
+            <div class="hero-top">
+              <div>
+                <span class="hero-kicker" data-text="recLabel">Best matching option</span>
+                <h2 id="heroService" class="hero-service">Spårbart brev (Skicka hem)</h2>
+              </div>
+              <output id="heroPrice" class="hero-price tabular" dir="ltr">69 kr</output>
+            </div>
+            <p id="heroSubNote" class="hero-subnote tabular"></p>
+            <div class="hero-pills">
+              <span id="mailboxPill" class="status-pill"></span>
+              <span id="specialPill" class="status-pill is-warn" hidden></span>
+            </div>
+            <p id="heroHint" class="hero-hint" hidden></p>
+          </div>
+
+          <div class="card gauge-card">
+            <div class="gauge-head">
+              <h3 class="card-subtitle" data-text="gaugeTitle">Size boundary check</h3>
+              <span id="sortedDimsLabel" class="tabular muted" dir="ltr">24 × 17 × 3.5 cm</span>
+            </div>
+            <div class="gauge-list">
+              <div class="gauge-item">
+                <div class="gauge-row-top">
+                  <span data-text="gaugeThickness">Thickness vs 3 cm mailbox slot</span>
+                  <strong id="gaugeTVal" class="tabular" dir="ltr">3.5 cm / 3 cm</strong>
+                </div>
+                <div class="bar-track" aria-hidden="true"><div id="gaugeTBar" class="bar-fill"></div></div>
+              </div>
+              <div class="gauge-item">
+                <div class="gauge-row-top">
+                  <span data-text="gaugeLength">Length vs 60 / 120 / 150 cm</span>
+                  <strong id="gaugeLVal" class="tabular" dir="ltr">24 cm / 60 cm</strong>
+                </div>
+                <div class="bar-track" aria-hidden="true"><div id="gaugeLBar" class="bar-fill"></div></div>
+              </div>
+              <div class="gauge-item">
+                <div class="gauge-row-top">
+                  <span data-text="gaugeGirth">Girth vs 90 cm Brev / 300 cm Paket</span>
+                  <strong id="gaugeGVal" class="tabular" dir="ltr">44.5 cm / 90 cm</strong>
+                </div>
+                <div class="bar-track" aria-hidden="true"><div id="gaugeGBar" class="bar-fill"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card compare-card">
+            <table class="rate-table">
+              <thead>
+                <tr>
+                  <th data-text="colService">Service</th>
+                  <th data-text="colNotes">Rule &amp; Surcharge</th>
+                  <th class="num" data-text="colPrice">Price</th>
+                </tr>
+              </thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-primary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copyBtn">Copy summary</span>
+            </button>
+            <button id="printBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M4 17H3a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-1"/></svg>
+              <span data-text="printBtn">Print A4</span>
+            </button>
+          </div>
+
+          <p class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+
+        <section id="panelTariffs" class="panel" aria-labelledby="tabTariffs" hidden>
+          <div class="card tariffs-card">
+            <h2 class="card-subtitle" data-text="tariffsTitle">PostNord Sweden 2025–2026 Tariffs</h2>
+            <div class="tariff-split">
+              <div class="tariff-box">
+                <h3 data-text="tariffsBrevTitle">Inrikes Brev &amp; Spårbart (22 kr / stamp)</h3>
+                <table class="rate-table compact">
+                  <thead>
+                    <tr>
+                      <th data-text="colWeight">Max weight</th>
+                      <th class="num" data-text="colBrev">Brev</th>
+                      <th class="num" data-text="colTracked">Skicka hem</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tariffBrevBody"></tbody>
+                </table>
+              </div>
+              <div class="tariff-box">
+                <h3 data-text="tariffsPaketTitle">Skicka Direkt Paket (Online vs Ombud)</h3>
+                <table class="rate-table compact">
+                  <thead>
+                    <tr>
+                      <th data-text="colWeight">Max weight</th>
+                      <th class="num" data-text="colOnline">Online</th>
+                      <th class="num" data-text="colOmbud">Ombud</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tariffPaketBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <p class="tariff-footnote" data-text="tariffsFootNote"></p>
+          </div>
+          <p class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+      </div>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
-    <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+
+    <div class="dialog-controls">
+      <div class="lang-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <button id="share" type="button" data-text="share">Share tool</button>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <div class="guide-body">
+      <h3 data-text="guideTitle">About PostNord SE Size &amp; Rate</h3>
+      <p data-text="guideBody1"></p>
+      <p data-text="guideBody2"></p>
+      <p class="disclaimer" data-text="disclaimerShort"></p>
+    </div>
+
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
@@ -68,6 +323,7 @@
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
@@ -77,6 +333,10 @@
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" class="toast-undo" hidden data-text="undo">Undo</button>
+  </div>
 </body>
 </html>

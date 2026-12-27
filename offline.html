@@ -1,115 +1,1128 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="SE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="se-postnord-size — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="PostNord Sweden domestic Brev (50 g – 2 kg, >3 cm bulky check) and Skicka Direkt parcel weight &amp; dimension rate calculator. 100% offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="se-postnord-size">
-  <meta property="og:description" content="se-postnord-size — a simple offline counter for phones, tablets and desktops.">
-  <title>se-postnord-size</title>
+  <meta property="og:title" content="PostNord SE Size &amp; Rate">
+  <meta property="og:description" content="Check PostNord Sweden domestic letter (Brev, >3 cm bulky) and Skicka Direkt parcel size limits and 2025–2026 tariffs offline.">
+  <title>PostNord SE Size &amp; Rate</title>
   <meta name="robots" content="noindex">
   <style>
-:root { --bg:#f5f3ec; --surface:#fffef9; --ink:#2c382f; --accent:#345747; --line:#e5e5dc; --radius:12px; --tap-min:44px; font: 100%/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-* { box-sizing:border-box }
-[hidden] { display: none !important; }
-/* Keep the backdrop full-bleed and the header below the upper blur. */
-:root { --top-gap: 40px }
+:root {
+  --bg: #f6f4ee;
+  --surface: #fffef9;
+  --surface-alt: #ece9df;
+  --ink: #1e2a33;
+  --ink-muted: #52606d;
+  --accent: #005b82;
+  --accent-ink: #ffffff;
+  --ok: #236143;
+  --ok-bg: #e7f2eb;
+  --warn: #8a5609;
+  --warn-bg: #fdf1d9;
+  --danger: #982b2b;
+  --danger-bg: #fae8e8;
+  --line: #dad5c8;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 18px;
+  font: 100%/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
 @supports (height: 1svh) {
-  :root { --top-gap: clamp(40px,6svh,72px) }
+  :root { --top-gap: clamp(14px, 2svh, 24px); }
 }
 @media (max-width: 600px) {
-  :root { --top-gap: 12px }
+  :root { --top-gap: 10px; }
 }
 @media (max-height: 500px) {
-  :root { --top-gap: 28px }
+  :root { --top-gap: 14px; }
 }
-body { margin:0; padding:calc(env(safe-area-inset-top,0px) + var(--top-gap)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto; user-select:text; -webkit-user-select:text; pointer-events:auto; white-space:nowrap }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-#language { min-width:min(7.4rem,100%); max-width:100%; white-space:nowrap }
-.lang-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:.75rem }
-.lang-row label { font-weight:600; flex:0 0 auto }
-.lang-row #language { flex:1 1 auto; min-width:min(7.4rem,100%); max-width:100% }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#share { display:block; width:100%; margin-top:.75rem; background:var(--line,#e5e5dc); overflow-wrap:anywhere }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-.footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
-.footer-links a { min-height:44px; display:inline-flex; align-items:center }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
 
-#update[hidden] { display: none }
-#update { max-width:100%; padding:8px 12px; border-radius:10px; background:#e5e5dc; overflow-wrap:anywhere }
-#update:disabled { opacity:.6 }
-#updateStatus:not(:empty) { display:block; margin-block:6px; font-size:.94rem }
-#offline { overflow-wrap:anywhere }
+* { box-sizing: border-box; }
+.tabular { font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-muted); }
 
-/* Keep the release chooser inside Help. Allow long labels and large text. */
-#versions { margin-block:1rem; border-block:1px solid var(--line,#d3d3c9); overflow-wrap:anywhere }
-#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
-#versions[open] { padding-bottom:10px }
-#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
-.current-version { font-weight:600 }
-#pastVersions { list-style:none; padding:0; margin:0 }
-#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid var(--line,#d3d3c9); flex-wrap:wrap }
-#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
-#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:var(--soft,inherit) }
-#pastVersions a,#allVersions { display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:var(--line,#e5e5dc); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
-#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
-#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
-#allVersions { width:100%; margin-top:4px; cursor:pointer }
-#versions [hidden] { display:none }
-#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
-#pastVersions a:active { opacity:.72 }
-#toast { display:none; position:fixed; inset:max(14px,env(safe-area-inset-top,0px)) auto auto 50%; transform:translateX(-50%); margin:0; padding:10px 16px; border:0; border-radius:999px; background:var(--ink); color:var(--surface); font-size:.94rem; max-width:min(92vw,24rem); text-align:center; box-shadow:0 6px 20px #0003; pointer-events:none; opacity:0; transition:opacity .18s ease }
-#toast:popover-open, #toast.show { display:block; opacity:1 }
+@media screen {
+  [hidden] { display: none !important; }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right))
+           max(18px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+}
+
+main {
+  width: min(100%, 70rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.brand strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.region-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+
+.meta-ver {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  user-select: text;
+}
+.byline { opacity: 0.88; }
+
+.ico {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter 0.12s ease, background-color 0.12s ease;
+}
+
+button:active { filter: brightness(0.93); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#help {
+  padding: 0 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.review-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid #e7cd9a;
+  font-size: 0.88rem;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 14px;
+}
+
+.tabs button, .desk-tabs button {
+  background: transparent;
+  min-height: var(--tap-min);
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.tabs button[aria-selected="true"], .desk-tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px #00000014;
+}
+
+.desk-tabs { display: none; }
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.left-col, .right-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+
+.panel { display: none; min-width: 0; }
+.panel.is-active { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.mobile-summary {
+  padding: 12px 14px;
+  gap: 6px;
+  background: linear-gradient(180deg, #fffef9 0%, #f7f4eb 100%);
+}
+.ms-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ms-service { font-weight: 700; font-size: 0.96rem; }
+.ms-price { font-size: 1.35rem; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.ms-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.link-btn {
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 4px 8px;
+  min-height: 38px;
+  position: relative;
+}
+.link-btn::after { content: ""; position: absolute; inset: -3px -2px; }
+
+.field-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.block-head, .weight-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.block-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.region-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.preset-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-chip {
+  min-height: 36px;
+  min-width: 0;
+  padding: 6px 10px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  position: relative;
+}
+.preset-chip::after {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
+}
+.preset-chip.is-selected {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.unit-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  background: var(--surface-alt);
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.seg-mini {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: transparent;
+  border-radius: 7px;
+  position: relative;
+}
+.seg-mini::after { content: ""; position: absolute; inset: -4px -2px; }
+.seg-mini.is-selected {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 2px #00000014;
+}
+
+.weight-input-wrap, .dim-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 10px;
+  min-height: var(--tap-min);
+  min-width: 0;
+}
+
+.weight-input-wrap:focus-within, .dim-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #005b8222;
+}
+
+.weight-input-wrap input, .dim-box input {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.unit-suffix, .dim-box span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.quick-weights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.qw-btn {
+  min-height: 36px;
+  min-width: 0;
+  padding: 4px 6px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  position: relative;
+}
+.qw-btn::after { content: ""; position: absolute; inset: -4px -1px; }
+.qw-btn.is-selected { background: var(--ink); color: var(--surface); }
+
+.dim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.dim-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  min-width: 0;
+}
+.dim-field > span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.dim-metrics {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.81rem;
+  color: var(--ink-muted);
+  padding-top: 2px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.seg-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.seg-btn {
+  background: transparent;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  min-height: var(--tap-min);
+  border-radius: 9px;
+  line-height: 1.25;
+}
+.seg-btn.is-selected {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 2px #00000014;
+}
+
+.bottom-opts-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.bulky-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap-min);
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.bulky-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--line);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border-color: var(--line);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hero-card { gap: 10px; }
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hero-kicker {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.hero-service {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+.hero-price {
+  display: block;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.hero-subnote {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.status-pill.is-warn { background: var(--warn-bg); color: var(--warn); }
+.status-pill.is-danger { background: var(--danger-bg); color: var(--danger); }
+.status-pill.is-neutral { background: var(--surface-alt); color: var(--ink-muted); }
+
+.hero-hint {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--danger);
+}
+
+.card-subtitle { margin: 0; font-size: 0.96rem; }
+.gauge-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.gauge-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+.gauge-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.gauge-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+.gauge-row-top strong { white-space: nowrap; flex-shrink: 0; }
+
+.bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--ok);
+  transition: width 0.16s ease, background-color 0.16s ease;
+}
+.bar-fill.is-warn { background: #c7821b; }
+.bar-fill.is-over { background: var(--danger); }
+
+.rate-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+}
+.rate-table th, .rate-table td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.rate-table th {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+.rate-table th.num, .rate-table td.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.rate-table tr.is-recommended {
+  background: #eef6fa;
+}
+.rate-table tr.is-recommended td:first-child {
+  border-left: 3px solid var(--accent);
+  padding-left: 8px;
+}
+.rate-table tr.is-ineligible {
+  opacity: 0.56;
+}
+.svc-name { font-weight: 700; display: block; }
+.svc-meta { font-size: 0.76rem; color: var(--ink-muted); display: block; }
+.svc-price { font-weight: 800; color: var(--accent); }
+.svc-price.is-na { color: var(--ink-muted); font-weight: 600; }
+
+.action-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.tariff-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+@media (min-width: 600px) {
+  .tariff-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.tariff-box h3 {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+.rate-table.compact th, .rate-table.compact td {
+  padding: 5px 4px;
+  font-size: 0.82rem;
+}
+.tariff-footnote {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+@media (min-width: 960px) {
+  body {
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+  main { gap: 8px; }
+  .app-header { min-height: 36px; }
+  .tabs { display: none; }
+  .mobile-summary { display: none !important; }
+  .workspace {
+    grid-template-columns: minmax(385px, 445px) minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+  }
+  .left-col, .right-col { gap: 8px; }
+  .desk-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    background: var(--surface-alt);
+    padding: 3px;
+    border-radius: 11px;
+  }
+  .desk-tabs button { min-height: 34px; padding: 4px 8px; font-size: 0.86rem; }
+  #panelCalc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #panelCompare, #panelTariffs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #panelCompare[hidden], #panelTariffs[hidden] { display: none !important; }
+  .card { padding: 10px 13px; gap: 6px; border-radius: 14px; }
+  .field-block { gap: 4px; }
+  .preset-strip { gap: 4px; }
+  .preset-chip { min-height: 30px; padding: 3px 8px; font-size: 0.77rem; }
+  .seg-mini { min-height: 30px; padding: 2px 9px; font-size: 0.8rem; }
+  .weight-input-wrap, .dim-box { min-height: 36px; }
+  .weight-input-wrap input, .dim-box input { padding: 4px 0; font-size: 0.95rem; }
+  .quick-weights { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+  .qw-btn { min-height: 29px; padding: 3px 2px; font-size: 0.74rem; }
+  .options-grid { gap: 6px; }
+  .seg-pair { padding: 3px; }
+  .seg-btn { min-height: 33px; padding: 4px 7px; font-size: 0.8rem; }
+  .bottom-opts-row { display: flex; align-items: stretch; gap: 8px; }
+  .bulky-check { flex: 1 1 auto; min-height: 34px; padding: 4px 8px; font-size: 0.77rem; }
+  #resetBtn { flex: 0 0 auto; min-height: 34px; padding: 4px 10px; font-size: 0.79rem; white-space: nowrap; }
+  .hero-card { gap: 5px; }
+  .hero-service { font-size: 1.04rem; }
+  .hero-price { font-size: 1.62rem; }
+  .hero-subnote { font-size: 0.78rem; }
+  .gauge-list { gap: 4px; }
+  .gauge-item { gap: 2px; }
+  .gauge-row-top { font-size: 0.78rem; }
+  .bar-track { height: 6px; }
+  .rate-table { font-size: 0.82rem; }
+  .rate-table th, .rate-table td { padding: 4px 6px; }
+  .svc-meta { font-size: 0.71rem; line-height: 1.2; }
+  .action-row button { min-height: 36px; padding: 5px 12px; font-size: 0.86rem; }
+  .disclaimer { font-size: 0.73rem; line-height: 1.3; }
+  .right-col { position: sticky; top: 10px; }
+}
+
+dialog {
+  color: inherit;
+  width: min(92vw, 29rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: #1e2a3352; }
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+dialog h2 { margin: 0; font-size: 1.15rem; }
+dialog h3 { margin: 1rem 0 0.3rem; font-size: 0.96rem; }
+dialog p { margin: 0.3rem 0 0.6rem; font-size: 0.9rem; line-height: 1.48; }
+
+.dialog-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+.lang-row #language { flex: 1 1 auto; min-width: min(7.4rem, 100%); max-width: 100%; }
+#share { width: 100%; background: var(--surface-alt); font-weight: 600; }
+
+#update[hidden] { display: none; }
+#update { width: 100%; margin-top: 10px; background: var(--surface-alt); font-weight: 600; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.9rem; }
+#offline { display: block; margin-top: 10px; text-align: center; text-decoration: none; font-weight: 600; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 44px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.9rem; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-muted); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; background: var(--surface-alt); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#allVersions { width: 100%; margin-top: 4px; }
+#versions [hidden] { display: none; }
+
+footer { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 0.9rem; font-size: 0.88rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#toast {
+  display: none;
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.9rem;
+  max-width: min(92vw, 25rem);
+  box-shadow: 0 6px 20px #0003;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  align-items: center;
+  gap: 10px;
+}
+#toast:popover-open, #toast.show { display: inline-flex; opacity: 1; }
+.toast-undo {
+  min-width: auto;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff24;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  position: relative;
+}
+.toast-undo::after { content: ""; position: absolute; inset: -4px; }
+
+.print-only-header { display: none; }
+
+@page { size: A4; margin: 14mm; }
+@media print {
+  body { padding: 0; background: #ffffff; display: block; }
+  main { width: 100%; display: block; }
+  [hidden]:not(#panelCompare) { display: none !important; }
+  .app-header, .tabs, .desk-tabs, #panelCalc, #panelTariffs, #rateReviewBanner, .action-row, dialog, #toast {
+    display: none !important;
+  }
+  .workspace, .right-col { display: block; position: static; max-height: none; overflow: visible; }
+  #panelCompare { display: block !important; }
+  .print-only-header {
+    display: block;
+    border-bottom: 2px solid #1e2a33;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .print-only-header h1 { margin: 0 0 4px; font-size: 16pt; }
+  .print-only-header p { margin: 2px 0; font-size: 10pt; }
+  .print-meta { color: #52606d; }
+  .card { border: 1px solid #c5c0b4; break-inside: avoid; margin-bottom: 10px; }
+  .bar-track, .bar-fill, .status-pill, .rate-table tr.is-recommended {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
 <body>
   <main>
-    <header>
-      <strong dir="ltr">se-postnord-size</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <header class="app-header">
+      <div class="brand">
+        <strong data-text="appTitle">PostNord SE Size &amp; Rate</strong>
+        <span class="region-pill" dir="ltr">SE</span>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Rules" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="rateReviewBanner" class="review-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="0.8"/></svg>
+      <span data-text="reviewBannerText"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="panelCalc" data-text="tabCalc">Size &amp; Rate</button>
+      <button id="tabCompare" type="button" role="tab" aria-selected="false" aria-controls="panelCompare" data-text="tabCompare">Compare &amp; Limits</button>
+      <button id="tabTariffs" type="button" role="tab" aria-selected="false" aria-controls="panelTariffs" data-text="tabTariffs">Tariffs</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelCalc" class="panel left-col is-active" aria-labelledby="tabCalc">
+        <div class="card mobile-summary" aria-live="polite">
+          <div class="ms-top">
+            <span id="msService" class="ms-service"></span>
+            <strong id="msPrice" class="ms-price tabular" dir="ltr"></strong>
+          </div>
+          <div class="ms-bottom">
+            <span id="msStatus" class="status-pill"></span>
+            <button id="jumpCompareBtn" type="button" class="link-btn" data-text="recCompareLink">See all 4 options →</button>
+          </div>
+        </div>
+
+        <div class="card input-card">
+          <div class="field-block">
+            <div class="block-head">
+              <span class="block-label" data-text="presetsLabel">Real-world examples</span>
+              <span class="region-sub" data-text="regionTag">Sweden Domestic (2025–2026)</span>
+            </div>
+            <div class="preset-strip" role="group" aria-label="Presets">
+              <button type="button" class="preset-chip is-selected" data-preset="book" data-text="presetBook">Book 420 g (&gt;3 cm)</button>
+              <button type="button" class="preset-chip" data-preset="envelope" data-text="presetEnvelope">C5 Letter 45 g</button>
+              <button type="button" class="preset-chip" data-preset="shoebox" data-text="presetShoebox">Shoebox 1.4 kg</button>
+              <button type="button" class="preset-chip" data-preset="poster" data-text="presetPoster">Poster tube 850 g</button>
+              <button type="button" class="preset-chip" data-preset="moving" data-text="presetMoving">Moving box 12 kg</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="weight-head">
+              <label for="weightInput" class="block-label" data-text="weightLabel">Weight</label>
+              <div class="unit-switch" role="group" aria-label="Weight unit">
+                <button id="unitG" type="button" class="seg-mini is-selected" data-text="unitG">g</button>
+                <button id="unitKg" type="button" class="seg-mini" data-text="unitKg">kg</button>
+              </div>
+            </div>
+            <div class="weight-input-wrap">
+              <input id="weightInput" type="text" inputmode="decimal" size="1" autocomplete="off" value="420" dir="ltr">
+              <span id="weightUnitSuffix" class="unit-suffix" dir="ltr">g</span>
+            </div>
+            <div class="quick-weights" role="group" aria-label="Quick weights">
+              <button type="button" class="qw-btn" data-grams="50" dir="ltr">50 g</button>
+              <button type="button" class="qw-btn" data-grams="100" dir="ltr">100 g</button>
+              <button type="button" class="qw-btn" data-grams="250" dir="ltr">250 g</button>
+              <button type="button" class="qw-btn" data-grams="500" dir="ltr">500 g</button>
+              <button type="button" class="qw-btn" data-grams="1000" dir="ltr">1 kg</button>
+              <button type="button" class="qw-btn" data-grams="2000" dir="ltr">2 kg</button>
+              <button type="button" class="qw-btn" data-grams="5000" dir="ltr">5 kg</button>
+              <button type="button" class="qw-btn" data-grams="10000" dir="ltr">10 kg</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <span class="block-label" data-text="dimsLabel">Dimensions (cm) — auto-sorted L × W × T</span>
+            <div class="dim-grid">
+              <label class="dim-field">
+                <span data-text="dimL">Length</span>
+                <div class="dim-box">
+                  <input id="dimLength" type="text" inputmode="decimal" size="1" autocomplete="off" value="24" dir="ltr">
+                  <span dir="ltr">cm</span>
+                </div>
+              </label>
+              <label class="dim-field">
+                <span data-text="dimW">Width</span>
+                <div class="dim-box">
+                  <input id="dimWidth" type="text" inputmode="decimal" size="1" autocomplete="off" value="17" dir="ltr">
+                  <span dir="ltr">cm</span>
+                </div>
+              </label>
+              <label class="dim-field">
+                <span data-text="dimH">Thickness</span>
+                <div class="dim-box">
+                  <input id="dimHeight" type="text" inputmode="decimal" size="1" autocomplete="off" value="3.5" dir="ltr">
+                  <span dir="ltr">cm</span>
+                </div>
+              </label>
+            </div>
+            <div class="dim-metrics tabular" dir="ltr">
+              <span><span data-text="sumLabel">L + W + T</span>: <strong id="sumValue">44.5 cm</strong> / 90 cm</span>
+              <span><span data-text="girthLabel">L + 2(W + T)</span>: <strong id="girthValue">65 cm</strong> / 300 cm</span>
+            </div>
+          </div>
+
+          <div class="options-grid">
+            <div class="field-block">
+              <span class="block-label" data-text="shapeLabel">Package shape</span>
+              <div class="seg-pair" role="group">
+                <button id="shapeBox" type="button" class="seg-btn is-selected" data-text="shapeBox">Envelope / Box</button>
+                <button id="shapeTube" type="button" class="seg-btn" data-text="shapeTube">Roll / Tube</button>
+              </div>
+            </div>
+            <div class="field-block">
+              <span class="block-label" data-text="channelLabel">Booking channel</span>
+              <div class="seg-pair" role="group">
+                <button id="chanOnline" type="button" class="seg-btn is-selected" data-text="channelOnline">Skicka Direkt (Online)</button>
+                <button id="chanOmbud" type="button" class="seg-btn" data-text="channelOmbud">At Ombud (Agent)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-opts-row">
+            <label class="bulky-check">
+              <input id="bulkyFeeToggle" type="checkbox">
+              <span data-text="bulkyToggle">Add legacy/contract &gt;3 cm bulky fee (+22 kr / 1 stamp)</span>
+            </label>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Reset to example</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="right-col">
+        <div class="desk-tabs" role="tablist" aria-label="Result view">
+          <button id="deskTabCompare" type="button" role="tab" aria-selected="true" aria-controls="panelCompare" data-text="tabCompare">Compare &amp; Limits</button>
+          <button id="deskTabTariffs" type="button" role="tab" aria-selected="false" aria-controls="panelTariffs" data-text="tabTariffs">Tariffs</button>
+        </div>
+
+        <section id="panelCompare" class="panel" aria-labelledby="tabCompare">
+          <div class="print-only-header">
+            <h1 data-text="printHeading">PostNord SE Shipment Size &amp; Rate Sheet</h1>
+            <p id="printSpecsLine" class="tabular"></p>
+            <p class="print-meta" data-text="printGenerated"></p>
+          </div>
+
+          <div class="card hero-card" aria-live="polite">
+            <div class="hero-top">
+              <div>
+                <span class="hero-kicker" data-text="recLabel">Best matching option</span>
+                <h2 id="heroService" class="hero-service">Spårbart brev (Skicka hem)</h2>
+              </div>
+              <output id="heroPrice" class="hero-price tabular" dir="ltr">69 kr</output>
+            </div>
+            <p id="heroSubNote" class="hero-subnote tabular"></p>
+            <div class="hero-pills">
+              <span id="mailboxPill" class="status-pill"></span>
+              <span id="specialPill" class="status-pill is-warn" hidden></span>
+            </div>
+            <p id="heroHint" class="hero-hint" hidden></p>
+          </div>
+
+          <div class="card gauge-card">
+            <div class="gauge-head">
+              <h3 class="card-subtitle" data-text="gaugeTitle">Size boundary check</h3>
+              <span id="sortedDimsLabel" class="tabular muted" dir="ltr">24 × 17 × 3.5 cm</span>
+            </div>
+            <div class="gauge-list">
+              <div class="gauge-item">
+                <div class="gauge-row-top">
+                  <span data-text="gaugeThickness">Thickness vs 3 cm mailbox slot</span>
+                  <strong id="gaugeTVal" class="tabular" dir="ltr">3.5 cm / 3 cm</strong>
+                </div>
+                <div class="bar-track" aria-hidden="true"><div id="gaugeTBar" class="bar-fill"></div></div>
+              </div>
+              <div class="gauge-item">
+                <div class="gauge-row-top">
+                  <span data-text="gaugeLength">Length vs 60 / 120 / 150 cm</span>
+                  <strong id="gaugeLVal" class="tabular" dir="ltr">24 cm / 60 cm</strong>
+                </div>
+                <div class="bar-track" aria-hidden="true"><div id="gaugeLBar" class="bar-fill"></div></div>
+              </div>
+              <div class="gauge-item">
+                <div class="gauge-row-top">
+                  <span data-text="gaugeGirth">Girth vs 90 cm Brev / 300 cm Paket</span>
+                  <strong id="gaugeGVal" class="tabular" dir="ltr">44.5 cm / 90 cm</strong>
+                </div>
+                <div class="bar-track" aria-hidden="true"><div id="gaugeGBar" class="bar-fill"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card compare-card">
+            <table class="rate-table">
+              <thead>
+                <tr>
+                  <th data-text="colService">Service</th>
+                  <th data-text="colNotes">Rule &amp; Surcharge</th>
+                  <th class="num" data-text="colPrice">Price</th>
+                </tr>
+              </thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-primary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copyBtn">Copy summary</span>
+            </button>
+            <button id="printBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M4 17H3a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-1"/></svg>
+              <span data-text="printBtn">Print A4</span>
+            </button>
+          </div>
+
+          <p class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+
+        <section id="panelTariffs" class="panel" aria-labelledby="tabTariffs" hidden>
+          <div class="card tariffs-card">
+            <h2 class="card-subtitle" data-text="tariffsTitle">PostNord Sweden 2025–2026 Tariffs</h2>
+            <div class="tariff-split">
+              <div class="tariff-box">
+                <h3 data-text="tariffsBrevTitle">Inrikes Brev &amp; Spårbart (22 kr / stamp)</h3>
+                <table class="rate-table compact">
+                  <thead>
+                    <tr>
+                      <th data-text="colWeight">Max weight</th>
+                      <th class="num" data-text="colBrev">Brev</th>
+                      <th class="num" data-text="colTracked">Skicka hem</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tariffBrevBody"></tbody>
+                </table>
+              </div>
+              <div class="tariff-box">
+                <h3 data-text="tariffsPaketTitle">Skicka Direkt Paket (Online vs Ombud)</h3>
+                <table class="rate-table compact">
+                  <thead>
+                    <tr>
+                      <th data-text="colWeight">Max weight</th>
+                      <th class="num" data-text="colOnline">Online</th>
+                      <th class="num" data-text="colOmbud">Ombud</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tariffPaketBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <p class="tariff-footnote" data-text="tariffsFootNote"></p>
+          </div>
+          <p class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+      </div>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
-    <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+
+    <div class="dialog-controls">
+      <div class="lang-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <button id="share" type="button" data-text="share">Share tool</button>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <div class="guide-body">
+      <h3 data-text="guideTitle">About PostNord SE Size &amp; Rate</h3>
+      <p data-text="guideBody1"></p>
+      <p data-text="guideBody2"></p>
+      <p class="disclaimer" data-text="disclaimerShort"></p>
+    </div>
+
     <p data-text="fixedVersion"></p>
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
@@ -139,7 +1152,11 @@ SOFTWARE.</pre></details>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" class="toast-undo" hidden data-text="undo">Undo</button>
+  </div>
 <script>
 const RELEASE = 'v001';
 </script>
@@ -147,765 +1164,1210 @@ const RELEASE = 'v001';
 'use strict';
 
 const messages = {
-  "en": {
-    "name": "English",
-    "pastTitle": "Version history",
-    "pastCurrent": "Current version",
-    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
-    "openPast": "Open",
-    "savePast": "Download",
-    "pastAll": "Show all versions",
-    "pastLoading": "Loading…",
-    "pastEmpty": "No earlier versions available.",
-    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
-    "language": "Language",
-    "auto": "Automatic",
-    "help": "Help",
-    "close": "Close",
-    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
-    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
-    "download": "Download offline HTML",
-    "browserUpdates": "Your browser checks for updates when you open this page.",
-    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
-    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
-    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
-    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
-    "feedback": "Report issue / suggestion / wish",
-    "moreApps": "More apps by TaiOne ↗",
-    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
-    "share": "Share",
-    "shareCopied": "Link copied.",
-    "shareFailed": "Unable to share or copy the link.",
-    "clear": "Clear",
-    "checkUpdate": "Check for updates and install",
-    "checking": "Checking…",
-    "latest": "Already up to date.",
-    "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+  en: {
+    name: 'English',
+    appTitle: 'PostNord SE Size & Rate',
+    regionTag: 'Sweden Domestic (2025–2026)',
+    reviewBannerText: 'Rates are based on PostNord Sweden 2025–2026 tariffs (review due 2026-12-31). Check postnord.se for latest updates; local estimates remain open.',
+    tabCalc: 'Size & Rate',
+    tabCompare: 'Compare & Limits',
+    tabTariffs: 'Tariffs',
+    presetsLabel: 'Real-world examples',
+    presetBook: 'Book 420 g (>3 cm)',
+    presetEnvelope: 'C5 Letter 45 g',
+    presetShoebox: 'Shoebox 1.4 kg',
+    presetPoster: 'Poster tube 850 g',
+    presetMoving: 'Moving box 12 kg',
+    weightLabel: 'Weight',
+    unitG: 'g',
+    unitKg: 'kg',
+    dimsLabel: 'Dimensions (cm) — auto-sorted L × W × T',
+    dimL: 'Length',
+    dimW: 'Width',
+    dimH: 'Thickness',
+    sumLabel: 'L + W + T',
+    girthLabel: 'L + 2(W + T)',
+    shapeLabel: 'Package shape',
+    shapeBox: 'Envelope / Box',
+    shapeTube: 'Roll / Tube',
+    channelLabel: 'Booking channel',
+    channelOnline: 'Skicka Direkt (Online)',
+    channelOmbud: 'At Ombud (Agent)',
+    bulkyToggle: 'Add legacy/contract >3 cm bulky fee (+22 kr / 1 stamp)',
+    resetBtn: 'Reset to example',
+    resetToast: 'Reset to default example.',
+    undo: 'Undo',
+    recLabel: 'Best matching option',
+    recCompareLink: 'See all 4 options →',
+    mailboxFits: 'Fits standard mailbox (≤ 3 cm)',
+    mailboxBulky: 'Skrymmande (> 3 cm) — ombud pickup likely',
+    mailboxParcel: 'Service point / parcel delivery',
+    specialHandlingBadge: 'Särskild hantering (+125 / +215 kr)',
+    overLimitBadge: 'Exceeds standard PostNord SE limits',
+    noMatchTitle: 'Outside standard domestic limits',
+    noMatchHint: 'Max 20 kg, max length 150 cm, max L + 2(W + T) 300 cm. Consider PostNord Pallet or split into two parcels.',
+    enterDimsHint: 'Enter weight and all three dimensions above to calculate.',
+    svcBrevName: 'Inrikes Brev (Stamped)',
+    svcBrevMeta: 'Untracked · ≤2 kg · L≤60, L+W+T≤90 cm',
+    svcTrackedName: 'Spårbart brev (Skicka hem)',
+    svcTrackedMeta: 'Tracked to mailbox/door · online · ≤1 kg',
+    svcPaketOnlineName: 'Paket (Skicka Direkt)',
+    svcPaketOnlineMeta: 'Tracked to agent/box · online · ≤20 kg',
+    svcPaketOmbudName: 'Paket (Hos ombud)',
+    svcPaketOmbudMeta: 'Tracked at agent counter · ≤20 kg',
+    colService: 'Service',
+    colNotes: 'Rule & Surcharge',
+    colPrice: 'Price',
+    noteIneligible: 'Not eligible',
+    noteStampsSuffix: 'stamps (22 kr ea)',
+    noteStampSingle: '1 stamp (22 kr)',
+    noteBulkyRetail: '>3 cm bulky (included in retail stamps; +0 kr)',
+    noteBulkyContract: '>3 cm bulky (+22 kr contract/legacy)',
+    noteSpecialOnline: 'Includes +125 kr Särskild hantering',
+    noteSpecialOmbud: 'Includes +215 kr Särskild hantering',
+    noteOnlineSave: 'Saves {save} vs ombud',
+    noteStandard: 'Within standard dimensions',
+    noteTrackedBulky: '>3 cm bulky (no extra fee; ombud possible)',
+    reasonMissing: 'Enter weight and dimensions',
+    reasonOver2kg: 'Over 2 kg letter limit',
+    reasonOver1kg: 'Over 1 kg tracked letter limit',
+    reasonOver20kg: 'Over 20 kg parcel limit',
+    reasonUnderMinBrev: 'Below min 14 × 9 cm',
+    reasonOverDimBrev: 'Exceeds 60 cm or L+W+T 90 cm',
+    reasonNoTubeTracked: 'Rolls/tubes require Paket',
+    reasonUnderMinPaket: 'Below min 15 cm L or 1.5 cm T',
+    reasonOverDimPaket: 'Exceeds 150×70×115 cm or 300 cm girth',
+    gaugeTitle: 'Size boundary check',
+    gaugeThickness: 'Thickness vs 3 cm mailbox slot',
+    gaugeLength: 'Length vs 60 / 120 / 150 cm',
+    gaugeGirth: 'Sum / Girth vs 90 cm Brev / 300 cm Paket',
+    copyBtn: 'Copy summary',
+    printBtn: 'Print A4',
+    copiedToast: 'Rate summary copied.',
+    copyFailedToast: 'Unable to copy summary.',
+    tariffsTitle: 'PostNord Sweden 2025–2026 Tariffs',
+    tariffsBrevTitle: 'Inrikes Brev & Spårbart (22 kr / stamp)',
+    tariffsPaketTitle: 'Skicka Direkt Paket (Online vs Ombud)',
+    colWeight: 'Max weight',
+    colBrev: 'Brev',
+    colTracked: 'Skicka hem',
+    colOnline: 'Online',
+    colOmbud: 'Ombud',
+    tariffsFootNote: 'Brev max: 2 kg, L ≤ 60 cm, L+W+T ≤ 90 cm (min 14×9 cm). Thickness > 3 cm is Skrymmande. Paket standard: L ≤ 120 cm, W ≤ 60 cm; >120–150 cm or roll/tube adds +125 kr online (+215 kr ombud) Särskild hantering. Max girth L+2(W+T) ≤ 300 cm.',
+    disclaimerShort: 'Local estimate only — not formal legal, tax, or binding carrier advice. Source: PostNord Sverige AB 2025–2026 tariffs (postnord.se).',
+    printHeading: 'PostNord SE Shipment Size & Rate Sheet',
+    printGenerated: 'Calculated locally · PostNord Sverige 2025–2026 tariffs',
+    guideTitle: 'About PostNord SE Size & Rate',
+    guideBody1: 'Calculates Sweden domestic Inrikes Brev (50 g – 2 kg), Spårbart Skicka hem (250 g – 1 kg), and Skicka Direkt Service Point parcels (1 kg – 20 kg) 100% offline using integer öre and millimeter math.',
+    guideBody2: 'Why > 3 cm matters: Standard Swedish mailboxes (brevlåda) clear up to 3 cm thickness. While PostNord phased out the separate retail stamp bulky fee for standard domestic letters within 60 cm / L+W+T ≤ 90 cm, bulky items (> 3 cm) often require ombud pickup and contract mail may incur a bulky surcharge. Items over 60 cm / 90 cm sum or 2 kg require Paket; parcels > 120 cm, > 60 cm wide, or cylindrical tubes trigger Särskild hantering.',
+    pastTitle: 'Version history',
+    pastCurrent: 'Current version',
+    pastHint: 'Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.',
+    openPast: 'Open',
+    savePast: 'Download',
+    pastAll: 'Show all versions',
+    pastLoading: 'Loading…',
+    pastEmpty: 'No earlier versions available.',
+    pastUnavailable: 'Connect to the internet and reopen version history to retry.',
+    language: 'Language',
+    auto: 'Automatic',
+    help: 'Help & Rules',
+    close: 'Close',
+    installApple: 'In Safari, tap Share → Add to Home Screen → Add.',
+    installAndroid: 'In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.',
+    download: 'Download offline HTML',
+    browserUpdates: 'Your browser checks for updates when you open this page.',
+    updates: 'To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.',
+    downloadHelp: 'Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.',
+    fixedVersion: 'The HTML file never updates itself, even online. Download it again for a newer version.',
+    author: 'TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.',
+    feedback: 'Report issue / suggestion / wish',
+    moreApps: 'More apps by TaiOne ↗',
+    moreAppsAria: 'More apps by TaiOne (opens in a new tab)',
+    share: 'Share tool',
+    shareCopied: 'Link copied.',
+    shareFailed: 'Unable to share or copy the link.',
+    checkUpdate: 'Check for updates and install',
+    checking: 'Checking…',
+    latest: 'Already up to date.',
+    updated: 'Update saved. It will apply next time you open the app.',
+    updateFailed: 'Update failed. Try again when online.'
   },
-  "zh-TW": {
-    "name": "繁體中文",
-    "pastTitle": "歷史版本",
-    "pastCurrent": "目前版本",
-    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
-    "openPast": "開啟",
-    "savePast": "下載",
-    "pastAll": "顯示全部版本",
-    "pastLoading": "載入中…",
-    "pastEmpty": "目前沒有可用的舊版。",
-    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
-    "language": "語言",
-    "auto": "自動偵測",
-    "help": "使用說明",
-    "close": "關閉",
-    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
-    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
-    "download": "下載離線版 HTML",
-    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
-    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
-    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
-    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
-    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
-    "feedback": "回報問題／建議／敲碗",
-    "moreApps": "查看 TaiOne 的其他應用程式 ↗",
-    "moreAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
-    "share": "分享",
-    "shareCopied": "已複製連結。",
-    "shareFailed": "無法分享或複製連結。",
-    "clear": "清除",
-    "checkUpdate": "檢查更新並安裝",
-    "checking": "檢查中…",
-    "latest": "已是最新版。",
-    "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
-  },
-  "zh-CN": {
-    "name": "简体中文",
-    "pastTitle": "历史版本",
-    "pastCurrent": "当前版本",
-    "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
-    "openPast": "打开",
-    "savePast": "下载",
-    "pastAll": "显示全部版本",
-    "pastLoading": "正在加载…",
-    "pastEmpty": "暂无可用的旧版。",
-    "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
-    "language": "语言",
-    "auto": "自动检测",
-    "help": "使用说明",
-    "close": "关闭",
-    "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
-    "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
-    "download": "下载离线版 HTML",
-    "browserUpdates": "浏览器每次打开时自动检查并更新。",
-    "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
-    "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
-    "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
-    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
-    "feedback": "反馈问题／建议／许愿",
-    "moreApps": "查看 TaiOne 的其他应用 ↗",
-    "moreAppsAria": "查看 TaiOne 的其他应用（在新标签页打开）",
-    "share": "分享",
-    "shareCopied": "已复制链接。",
-    "shareFailed": "无法分享或复制链接。",
-    "clear": "清除",
-    "checkUpdate": "检查更新并安装",
-    "checking": "检查中…",
-    "latest": "已是最新版。",
-    "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
-  },
-  "ja": {
-    "name": "日本語",
-    "pastTitle": "バージョン履歴",
-    "pastCurrent": "現在のバージョン",
-    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
-    "openPast": "開く",
-    "savePast": "ダウンロード",
-    "pastAll": "すべてのバージョンを表示",
-    "pastLoading": "読み込み中…",
-    "pastEmpty": "利用できる旧版はありません。",
-    "pastUnavailable": "接続を確認して履歴を開き直してください。",
-    "language": "言語",
-    "auto": "自動",
-    "help": "使い方",
-    "close": "閉じる",
-    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
-    "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
-    "download": "オフライン版 HTML を保存",
-    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
-    "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
-    "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。",
-    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
-    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
-    "feedback": "不具合報告・ご提案・リクエスト",
-    "moreApps": "TaiOne の他のアプリを見る ↗",
-    "moreAppsAria": "TaiOne の他のアプリを見る（新しいタブで開きます）",
-    "share": "共有",
-    "shareCopied": "リンクをコピーしました。",
-    "shareFailed": "リンクを共有またはコピーできませんでした。",
-    "clear": "クリア",
-    "checkUpdate": "更新を確認してインストール",
-    "checking": "確認中…",
-    "latest": "最新のバージョンです。",
-    "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
-  },
-  "ko": {
-    "name": "한국어",
-    "pastTitle": "버전 기록",
-    "pastCurrent": "현재 버전",
-    "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
-    "openPast": "열기",
-    "savePast": "다운로드",
-    "pastAll": "모든 버전 표시",
-    "pastLoading": "불러오는 중…",
-    "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
-    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
-    "language": "언어",
-    "auto": "자동",
-    "help": "도움말",
-    "close": "닫기",
-    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.",
-    "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
-    "download": "오프라인 HTML 다운로드",
-    "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
-    "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
-    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.",
-    "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
-    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
-    "feedback": "문제 신고 / 제안 / 새 앱 요청",
-    "moreApps": "TaiOne의 다른 앱 보기 ↗",
-    "moreAppsAria": "TaiOne의 다른 앱 보기 (새 탭에서 열림)",
-    "share": "공유",
-    "shareCopied": "링크를 복사했습니다.",
-    "shareFailed": "링크를 공유하거나 복사할 수 없습니다.",
-    "clear": "초기화",
-    "checkUpdate": "업데이트 확인 및 설치",
-    "checking": "확인 중…",
-    "latest": "최신 버전입니다.",
-    "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
-  },
-  "es": {
-    "name": "Español",
-    "pastTitle": "Historial de versiones",
-    "pastCurrent": "Versión actual",
-    "pastHint": "Abre una versión fija en otra pestaña con ajustes independientes o descarga el archivo HTML. La versión actual no cambia.",
-    "openPast": "Abrir",
-    "savePast": "Descargar",
-    "pastAll": "Ver todas las versiones",
-    "pastLoading": "Cargando…",
-    "pastEmpty": "No hay versiones anteriores disponibles.",
-    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial.",
-    "language": "Idioma",
-    "auto": "Automático",
-    "help": "Ayuda",
-    "close": "Cerrar",
-    "installApple": "En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.",
-    "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
-    "download": "Descargar HTML sin conexión",
-    "browserUpdates": "El navegador busca actualizaciones al abrir la página.",
-    "updates": "Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.",
-    "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.",
-    "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
-    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
-    "feedback": "Reportar problema / sugerencia / idea",
-    "moreApps": "Más apps de TaiOne ↗",
-    "moreAppsAria": "Más apps de TaiOne (se abre en una nueva pestaña)",
-    "share": "Compartir",
-    "shareCopied": "Enlace copiado.",
-    "shareFailed": "No se pudo compartir ni copiar el enlace.",
-    "clear": "Borrar",
-    "checkUpdate": "Buscar e instalar actualizaciones",
-    "checking": "Buscando…",
-    "latest": "Ya tienes la última versión.",
-    "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
-  },
-  "pt": {
-    "name": "Português",
-    "pastTitle": "Histórico de versões",
-    "pastCurrent": "Versão atual",
-    "pastHint": "Abra uma versão fixa em outra aba com configurações separadas ou baixe o arquivo HTML. A versão atual não muda.",
-    "openPast": "Abrir",
-    "savePast": "Baixar",
-    "pastAll": "Ver todas as versões",
-    "pastLoading": "Carregando…",
-    "pastEmpty": "Não há versões anteriores disponíveis.",
-    "pastUnavailable": "Confira a conexão e abra o histórico novamente.",
-    "language": "Idioma",
-    "auto": "Automático",
-    "help": "Ajuda",
-    "close": "Fechar",
-    "installApple": "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.",
-    "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
-    "download": "Baixar HTML para uso offline",
-    "browserUpdates": "O navegador procura atualizações ao abrir a página.",
-    "updates": "Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.",
-    "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.",
-    "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
-    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
-    "feedback": "Relatar problema / sugestão / ideia",
-    "moreApps": "Mais apps de TaiOne ↗",
-    "moreAppsAria": "Mais apps de TaiOne (abre em uma nova aba)",
-    "share": "Compartilhar",
-    "shareCopied": "Link copiado.",
-    "shareFailed": "Não foi possível compartilhar ou copiar o link.",
-    "clear": "Limpar",
-    "checkUpdate": "Verificar e instalar atualizações",
-    "checking": "Verificando…",
-    "latest": "Você já tem a versão mais recente.",
-    "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
-  },
-  "fr": {
-    "name": "Français",
-    "pastTitle": "Historique des versions",
-    "pastCurrent": "Version actuelle",
-    "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
-    "openPast": "Ouvrir",
-    "savePast": "Télécharger",
-    "pastAll": "Voir toutes les versions",
-    "pastLoading": "Chargement…",
-    "pastEmpty": "Aucune version antérieure disponible.",
-    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
-    "language": "Langue",
-    "auto": "Automatique",
-    "help": "Aide",
-    "close": "Fermer",
-    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
-    "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
-    "download": "Télécharger le fichier HTML hors ligne",
-    "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
-    "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
-    "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.",
-    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
-    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
-    "feedback": "Signaler un bug / suggestion / idée",
-    "moreApps": "Plus d’apps de TaiOne ↗",
-    "moreAppsAria": "Plus d’apps de TaiOne (s’ouvre dans un nouvel onglet)",
-    "share": "Partager",
-    "shareCopied": "Lien copié.",
-    "shareFailed": "Impossible de partager ou de copier le lien.",
-    "clear": "Effacer",
-    "checkUpdate": "Rechercher et installer les mises à jour",
-    "checking": "Vérification…",
-    "latest": "La version est à jour.",
-    "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
-  },
-  "de": {
-    "name": "Deutsch",
-    "pastTitle": "Versionsverlauf",
-    "pastCurrent": "Aktuelle Version",
-    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
-    "openPast": "Öffnen",
-    "savePast": "Herunterladen",
-    "pastAll": "Alle Versionen anzeigen",
-    "pastLoading": "Wird geladen…",
-    "pastEmpty": "Keine älteren Versionen verfügbar.",
-    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
-    "language": "Sprache",
-    "auto": "Automatisch",
-    "help": "Hilfe",
-    "close": "Schließen",
-    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
-    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
-    "download": "HTML für die Offline-Nutzung laden",
-    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
-    "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
-    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
-    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
-    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
-    "feedback": "Problem melden / Vorschlag / Wunsch",
-    "moreApps": "Weitere Apps von TaiOne ↗",
-    "moreAppsAria": "Weitere Apps von TaiOne (öffnet in einem neuen Tab)",
-    "share": "Teilen",
-    "shareCopied": "Link kopiert.",
-    "shareFailed": "Link konnte nicht geteilt oder kopiert werden.",
-    "clear": "Löschen",
-    "checkUpdate": "Updates suchen und installieren",
-    "checking": "Suche läuft…",
-    "latest": "Die Version ist aktuell.",
-    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
-  },
-  "it": {
-    "name": "Italiano",
-    "pastTitle": "Cronologia versioni",
-    "pastCurrent": "Versione attuale",
-    "pastHint": "Apri una versione fissa in una nuova scheda con impostazioni separate o scarica il file HTML. La versione attuale non cambia.",
-    "openPast": "Apri",
-    "savePast": "Scarica",
-    "pastAll": "Mostra tutte le versioni",
-    "pastLoading": "Caricamento…",
-    "pastEmpty": "Nessuna versione precedente disponibile.",
-    "pastUnavailable": "Controlla la connessione e riapri la cronologia.",
-    "language": "Lingua",
-    "auto": "Automatica",
-    "help": "Guida",
-    "close": "Chiudi",
-    "installApple": "In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.",
-    "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
-    "download": "Scarica HTML per l’uso offline",
-    "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.",
-    "updates": "Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.",
-    "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.",
-    "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
-    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
-    "feedback": "Segnala problema / suggerimento / idea",
-    "moreApps": "Altre app di TaiOne ↗",
-    "moreAppsAria": "Altre app di TaiOne (si apre in una nuova scheda)",
-    "share": "Condividi",
-    "shareCopied": "Link copiato.",
-    "shareFailed": "Impossibile condividere o copiare il link.",
-    "clear": "Azzera",
-    "checkUpdate": "Cerca e installa aggiornamenti",
-    "checking": "Verifica in corso…",
-    "latest": "Hai già la versione più recente.",
-    "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
-  },
-  "ru": {
-    "name": "Русский",
-    "pastTitle": "История версий",
-    "pastCurrent": "Текущая версия",
-    "pastHint": "Откройте версию без автообновлений в новой вкладке с отдельными настройками или скачайте HTML-файл. Текущая версия не изменится.",
-    "openPast": "Открыть",
-    "savePast": "Скачать",
-    "pastAll": "Все версии",
-    "pastLoading": "Загрузка…",
-    "pastEmpty": "Нет доступных предыдущих версий.",
-    "pastUnavailable": "Проверьте подключение и снова откройте историю версий.",
-    "language": "Язык",
-    "auto": "Автоматически",
-    "help": "Справка",
-    "close": "Закрыть",
-    "installApple": "В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».",
-    "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
-    "download": "Скачать HTML для работы офлайн",
-    "browserUpdates": "При каждом открытии браузер проверяет обновления.",
-    "updates": "Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Новая версия откроется при следующем запуске.",
-    "downloadHelp": "Сохраните текущую версию в автономный HTML-файл. Скачивание не обновляет установленное приложение. После обновления скачайте файл снова.",
-    "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
-    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
-    "feedback": "Сообщить о проблеме / идея / пожелание",
-    "moreApps": "Другие приложения TaiOne ↗",
-    "moreAppsAria": "Другие приложения TaiOne (откроется в новой вкладке)",
-    "share": "Поделиться",
-    "shareCopied": "Ссылка скопирована.",
-    "shareFailed": "Не удалось поделиться или скопировать ссылку.",
-    "clear": "Сброс",
-    "checkUpdate": "Проверить и установить обновления",
-    "checking": "Проверка…",
-    "latest": "У вас последняя версия.",
-    "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
-  },
-  "tr": {
-    "name": "Türkçe",
-    "pastTitle": "Sürüm geçmişi",
-    "pastCurrent": "Geçerli sürüm",
-    "pastHint": "Ayarları ayrı tutulan sabit bir sürümü yeni sekmede açın veya HTML dosyasını indirin. Geçerli sürüm değişmez.",
-    "openPast": "Aç",
-    "savePast": "İndir",
-    "pastAll": "Tüm sürümleri göster",
-    "pastLoading": "Yükleniyor…",
-    "pastEmpty": "Önceki sürüm yok.",
-    "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın.",
-    "language": "Dil",
-    "auto": "Otomatik",
-    "help": "Yardım",
-    "close": "Kapat",
-    "installApple": "Safari’de Paylaş → Ana Ekrana Ekle → Ekle seçeneklerine dokunun.",
-    "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.",
-    "download": "Çevrimdışı HTML dosyasını indir",
-    "browserUpdates": "Tarayıcı her açılışta güncellemeleri denetler.",
-    "updates": "Yüklü uygulamayı güncellemek için “Güncellemeleri denetle ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.",
-    "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. Yüklü uygulama güncellenmez. Güncellemeden sonra dosyayı yeniden indirin.",
-    "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
-    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
-    "feedback": "Sorun bildir / öneri / yeni uygulama isteği",
-    "moreApps": "TaiOne’un diğer uygulamaları ↗",
-    "moreAppsAria": "TaiOne’un diğer uygulamaları (yeni sekmede açılır)",
-    "share": "Paylaş",
-    "shareCopied": "Bağlantı kopyalandı.",
-    "shareFailed": "Bağlantı paylaşılamadı veya kopyalanamadı.",
-    "clear": "Sıfırla",
-    "checkUpdate": "Güncellemeleri denetle ve yükle",
-    "checking": "Kontrol ediliyor…",
-    "latest": "Sürüm güncel.",
-    "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
-  },
-  "ar": {
-    "name": "العربية",
-    "pastTitle": "سجل الإصدارات",
-    "pastCurrent": "الإصدار الحالي",
-    "pastHint": "افتح إصدارًا ثابتًا بإعدادات مستقلة في علامة تبويب جديدة أو نزّل ملف HTML. لن يتغير الإصدار الحالي.",
-    "openPast": "فتح",
-    "savePast": "تنزيل",
-    "pastAll": "عرض كل الإصدارات",
-    "pastLoading": "جارٍ التحميل…",
-    "pastEmpty": "لا توجد إصدارات سابقة متاحة.",
-    "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا.",
-    "language": "اللغة",
-    "auto": "تلقائي",
-    "help": "المساعدة",
-    "close": "إغلاق",
-    "installApple": "في Safari اختر مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.",
-    "installAndroid": "في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.",
-    "download": "تنزيل ملف HTML للعمل دون اتصال",
-    "browserUpdates": "يتحقق المتصفح من التحديثات عند كل فتح.",
-    "updates": "لتحديث التطبيق المثبّت، اختر «التحقق من التحديثات وتثبيتها». يسري التحديث عند فتح التطبيق مجددًا.",
-    "downloadHelp": "احفظ الإصدار الحالي كملف HTML للاستخدام دون اتصال. لا يؤدي التنزيل إلى تحديث التطبيق المثبّت. نزّل الملف مجددًا بعد التحديث.",
-    "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
-    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
-    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية",
-    "moreApps": "المزيد من تطبيقات TaiOne ↗",
-    "moreAppsAria": "المزيد من تطبيقات TaiOne (يُفتح في علامة تبويب جديدة)",
-    "share": "مشاركة",
-    "shareCopied": "تم نسخ الرابط.",
-    "shareFailed": "تعذّرت مشاركة الرابط أو نسخه.",
-    "clear": "مسح",
-    "checkUpdate": "التحقق من التحديثات وتثبيتها",
-    "checking": "جارٍ التحقّق…",
-    "latest": "لديك أحدث إصدار.",
-    "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
-  },
-  "hi": {
-    "name": "हिन्दी",
-    "pastTitle": "संस्करण इतिहास",
-    "pastCurrent": "मौजूदा संस्करण",
-    "pastHint": "अलग सेटिंग वाला पुराना संस्करण नए टैब में खोलें या HTML फ़ाइल डाउनलोड करें। यह अपने आप अपडेट नहीं होगा और मौजूदा संस्करण नहीं बदलेगा।",
-    "openPast": "खोलें",
-    "savePast": "डाउनलोड करें",
-    "pastAll": "सभी संस्करण दिखाएँ",
-    "pastLoading": "लोड हो रहा है…",
-    "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
-    "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।",
-    "language": "भाषा",
-    "auto": "स्वचालित",
-    "help": "सहायता",
-    "close": "बंद करें",
-    "installApple": "Safari में शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।",
-    "installAndroid": "Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।",
-    "download": "ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें",
-    "browserUpdates": "ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।",
-    "updates": "इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट देखें और इंस्टॉल करें” चुनें। अगली बार खोलने पर नया संस्करण चलेगा।",
-    "downloadHelp": "मौजूदा संस्करण को ऑफ़लाइन HTML फ़ाइल में सहेजें। डाउनलोड से इंस्टॉल किया गया ऐप अपडेट नहीं होगा। अपडेट के बाद फ़ाइल फिर डाउनलोड करें।",
-    "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
-    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
-    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध",
-    "moreApps": "TaiOne के अन्य ऐप ↗",
-    "moreAppsAria": "TaiOne के अन्य ऐप (नए टैब में खुलेगा)",
-    "share": "शेयर करें",
-    "shareCopied": "लिंक कॉपी किया गया।",
-    "shareFailed": "लिंक शेयर या कॉपी नहीं किया जा सका।",
-    "clear": "रीसेट",
-    "checkUpdate": "अपडेट देखें और इंस्टॉल करें",
-    "checking": "जाँच जारी है…",
-    "latest": "आपके पास नवीनतम संस्करण है।",
-    "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
-  },
-  "bn": {
-    "name": "বাংলা",
-    "pastTitle": "সংস্করণের ইতিহাস",
-    "pastCurrent": "বর্তমান সংস্করণ",
-    "pastHint": "আলাদা সেটিংসসহ পুরোনো সংস্করণ নতুন ট্যাবে খুলুন বা HTML ফাইল ডাউনলোড করুন। এটি নিজে থেকে আপডেট হবে না এবং বর্তমান সংস্করণ বদলাবে না।",
-    "openPast": "খুলুন",
-    "savePast": "ডাউনলোড",
-    "pastAll": "সব সংস্করণ দেখুন",
-    "pastLoading": "লোড হচ্ছে…",
-    "pastEmpty": "কোনো পুরোনো সংস্করণ নেই।",
-    "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।",
-    "language": "ভাষা",
-    "auto": "স্বয়ংক্রিয়",
-    "help": "সহায়তা",
-    "close": "বন্ধ করুন",
-    "installApple": "Safari-তে শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন চাপুন।",
-    "installAndroid": "Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।",
-    "download": "অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন",
-    "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।",
-    "updates": "ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন। পরের বার খুললে নতুন সংস্করণ চালু হবে।",
-    "downloadHelp": "বর্তমান সংস্করণ অফলাইন HTML ফাইল হিসেবে রাখুন। ডাউনলোড করলে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।",
-    "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
-    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
-    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ",
-    "moreApps": "TaiOne-এর অন্যান্য অ্যাপ ↗",
-    "moreAppsAria": "TaiOne-এর অন্যান্য অ্যাপ (নতুন ট্যাবে খুলবে)",
-    "share": "শেয়ার করুন",
-    "shareCopied": "লিঙ্ক কপি হয়েছে।",
-    "shareFailed": "লিঙ্ক শেয়ার বা কপি করা যায়নি।",
-    "clear": "মুছুন",
-    "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন",
-    "checking": "যাচাই চলছে…",
-    "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
-    "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
-  },
-  "id": {
-    "name": "Bahasa Indonesia",
-    "pastTitle": "Riwayat versi",
-    "pastCurrent": "Versi saat ini",
-    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh file HTML. Versi saat ini tidak berubah.",
-    "openPast": "Buka",
-    "savePast": "Unduh",
-    "pastAll": "Tampilkan semua versi",
-    "pastLoading": "Memuat…",
-    "pastEmpty": "Belum ada versi sebelumnya.",
-    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi.",
-    "language": "Bahasa",
-    "auto": "Otomatis",
-    "help": "Bantuan",
-    "close": "Tutup",
-    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
-    "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
-    "download": "Unduh HTML untuk penggunaan offline",
-    "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.",
-    "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.",
-    "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.",
-    "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
-    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
-    "feedback": "Laporkan masalah / saran / ide aplikasi",
-    "moreApps": "Aplikasi TaiOne lainnya ↗",
-    "moreAppsAria": "Aplikasi TaiOne lainnya (terbuka di tab baru)",
-    "share": "Bagikan",
-    "shareCopied": "Tautan disalin.",
-    "shareFailed": "Tidak dapat membagikan atau menyalin tautan.",
-    "clear": "Hapus",
-    "checkUpdate": "Periksa dan instal pembaruan",
-    "checking": "Memeriksa…",
-    "latest": "Versi sudah terbaru.",
-    "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
-  },
-  "vi": {
-    "name": "Tiếng Việt",
-    "pastTitle": "Lịch sử phiên bản",
-    "pastCurrent": "Phiên bản hiện tại",
-    "pastHint": "Mở phiên bản cố định trong thẻ mới với cài đặt riêng hoặc tải tệp HTML. Phiên bản hiện tại không thay đổi.",
-    "openPast": "Mở",
-    "savePast": "Tải xuống",
-    "pastAll": "Hiện tất cả phiên bản",
-    "pastLoading": "Đang tải…",
-    "pastEmpty": "Chưa có phiên bản cũ.",
-    "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản.",
-    "language": "Ngôn ngữ",
-    "auto": "Tự động",
-    "help": "Hướng dẫn",
-    "close": "Đóng",
-    "installApple": "Trong Safari, chạm Chia sẻ → Thêm vào MH chính → Thêm.",
-    "installAndroid": "Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
-    "download": "Tải tệp HTML dùng ngoại tuyến",
-    "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở.",
-    "updates": "Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt bản cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.",
-    "downloadHelp": "Lưu phiên bản hiện tại dưới dạng HTML ngoại tuyến. Việc tải xuống không cập nhật ứng dụng đã cài. Hãy tải lại tệp sau khi cập nhật.",
-    "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
-    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
-    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng",
-    "moreApps": "Ứng dụng khác của TaiOne ↗",
-    "moreAppsAria": "Ứng dụng khác của TaiOne (mở trong thẻ mới)",
-    "share": "Chia sẻ",
-    "shareCopied": "Đã sao chép liên kết.",
-    "shareFailed": "Không thể chia sẻ hoặc sao chép liên kết.",
-    "clear": "Xóa",
-    "checkUpdate": "Kiểm tra và cài đặt bản cập nhật",
-    "checking": "Đang kiểm tra…",
-    "latest": "Bạn đang dùng phiên bản mới nhất.",
-    "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
-  },
-  "th": {
-    "name": "ไทย",
-    "pastTitle": "ประวัติเวอร์ชัน",
-    "pastCurrent": "เวอร์ชันปัจจุบัน",
-    "pastHint": "เปิดเวอร์ชันเก่าที่ไม่อัปเดตอัตโนมัติในแท็บใหม่โดยแยกการตั้งค่า หรือดาวน์โหลดไฟล์ HTML เวอร์ชันปัจจุบันจะไม่เปลี่ยนแปลง",
-    "openPast": "เปิด",
-    "savePast": "ดาวน์โหลด",
-    "pastAll": "แสดงทุกเวอร์ชัน",
-    "pastLoading": "กำลังโหลด…",
-    "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้",
-    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง",
-    "language": "ภาษา",
-    "auto": "อัตโนมัติ",
-    "help": "วิธีใช้",
-    "close": "ปิด",
-    "installApple": "ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม",
-    "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
-    "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์",
-    "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด",
-    "updates": "หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป",
-    "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต",
-    "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
-    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
-    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่",
-    "moreApps": "แอปอื่น ๆ ของ TaiOne ↗",
-    "moreAppsAria": "แอปอื่น ๆ ของ TaiOne (เปิดในแท็บใหม่)",
-    "share": "แชร์",
-    "shareCopied": "คัดลอกลิงก์แล้ว",
-    "shareFailed": "ไม่สามารถแชร์หรือคัดลอกลิงก์ได้",
-    "clear": "ล้าง",
-    "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
-    "checking": "กำลังตรวจสอบ…",
-    "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
-    "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+  sv: {
+    name: 'Svenska',
+    appTitle: 'PostNord SE Mått & Porto',
+    regionTag: 'Sverige inrikes (2025–2026)',
+    reviewBannerText: 'Priserna bygger på PostNords svenska tariff 2025–2026 (översyn senast 2026-12-31). Kontrollera postnord.se för aktuella priser; kalkylatorn förblir öppen.',
+    tabCalc: 'Mått & Porto',
+    tabCompare: 'Jämför & Gränser',
+    tabTariffs: 'Pristabell',
+    presetsLabel: 'Verkliga exempel',
+    presetBook: 'Bok 420 g (>3 cm)',
+    presetEnvelope: 'C5-kuvert 45 g',
+    presetShoebox: 'Skokartong 1,4 kg',
+    presetPoster: 'Affischtub 850 g',
+    presetMoving: 'Flyttlåda 12 kg',
+    weightLabel: 'Vikt',
+    unitG: 'g',
+    unitKg: 'kg',
+    dimsLabel: 'Yttermått (cm) — sorteras som L × B × T',
+    dimL: 'Längd',
+    dimW: 'Bredd',
+    dimH: 'Tjocklek',
+    sumLabel: 'L + B + T',
+    girthLabel: 'L + 2(B + T)',
+    shapeLabel: 'Försändelsens form',
+    shapeBox: 'Kuvert / Kartong',
+    shapeTube: 'Rulle / Tub',
+    channelLabel: 'Köpsätt',
+    channelOnline: 'Skicka Direkt (Online)',
+    channelOmbud: 'Hos ombud',
+    bulkyToggle: 'Lägg till avtals-/äldre skrymmandetillägg (+22 kr / 1 frimärke)',
+    resetBtn: 'Återställ exempel',
+    resetToast: 'Återställt till standardexempel.',
+    undo: 'Ångra',
+    recLabel: 'Rekommenderat alternativ',
+    recCompareLink: 'Visa alla 4 alternativ →',
+    mailboxFits: 'Får plats i vanlig brevlåda (≤ 3 cm)',
+    mailboxBulky: 'Skrymmande (> 3 cm) — kan kräva hämtning hos ombud',
+    mailboxParcel: 'Leverans till ombud eller paketbox',
+    specialHandlingBadge: 'Särskild hantering (+125 / +215 kr)',
+    overLimitBadge: 'Överskrider PostNords standardgränser',
+    noMatchTitle: 'Utanför standardgränser inrikes',
+    noMatchHint: 'Max 20 kg, max längd 150 cm, max L + 2(B + T) 300 cm. Överväg pallfrakt eller dela upp i två kollin.',
+    enterDimsHint: 'Ange vikt och samtliga tre mått ovan för att beräkna.',
+    svcBrevName: 'Inrikes brev (Frimärke)',
+    svcBrevMeta: 'Ospårat · ≤2 kg · L≤60, L+B+T≤90 cm',
+    svcTrackedName: 'Spårbart brev (Skicka hem)',
+    svcTrackedMeta: 'Spårbart till brevlåda/dörr · online · ≤1 kg',
+    svcPaketOnlineName: 'Paket (Skicka Direkt)',
+    svcPaketOnlineMeta: 'Spårbart till ombud/box · online · ≤20 kg',
+    svcPaketOmbudName: 'Paket (Hos ombud)',
+    svcPaketOmbudMeta: 'Spårbart hos ombud · ≤20 kg',
+    colService: 'Tjänst',
+    colNotes: 'Villkor & Tillägg',
+    colPrice: 'Pris',
+    noteIneligible: 'Ej möjlig',
+    noteStampsSuffix: 'frimärken (22 kr/st)',
+    noteStampSingle: '1 frimärke (22 kr)',
+    noteBulkyRetail: '>3 cm skrymmande (ingår i valörlösa frimärken; +0 kr)',
+    noteBulkyContract: '>3 cm skrymmande (+22 kr avtal/äldre)',
+    noteSpecialOnline: 'Inkl. +125 kr Särskild hantering',
+    noteSpecialOmbud: 'Inkl. +215 kr Särskild hantering',
+    noteOnlineSave: 'Sparar {save} jämfört med ombud',
+    noteStandard: 'Inom standardmått',
+    noteTrackedBulky: '>3 cm skrymmande (inget tillägg; ev. ombud)',
+    reasonMissing: 'Ange vikt och mått',
+    reasonOver2kg: 'Över 2 kg för brev',
+    reasonOver1kg: 'Över 1 kg för spårbart brev',
+    reasonOver20kg: 'Över 20 kg för paket',
+    reasonUnderMinBrev: 'Under minmått 14 × 9 cm',
+    reasonOverDimBrev: 'Över 60 cm eller L+B+T 90 cm',
+    reasonNoTubeTracked: 'Rulle/tub kräver paket',
+    reasonUnderMinPaket: 'Under minmått 15 cm L eller 1,5 cm T',
+    reasonOverDimPaket: 'Över 150×70×115 cm eller 300 cm omkrets',
+    gaugeTitle: 'Måttkontroll mot gränsvärden',
+    gaugeThickness: 'Tjocklek mot 3 cm brevlådegräns',
+    gaugeLength: 'Längd mot 60 / 120 / 150 cm',
+    gaugeGirth: 'Summa/omkrets mot 90 cm brev / 300 cm paket',
+    copyBtn: 'Kopiera sammanfattning',
+    printBtn: 'Skriv ut A4',
+    copiedToast: 'Sammanfattningen kopierad.',
+    copyFailedToast: 'Kunde inte kopiera.',
+    tariffsTitle: 'PostNord Sverige Pristabell 2025–2026',
+    tariffsBrevTitle: 'Inrikes brev & Spårbart (22 kr / frimärke)',
+    tariffsPaketTitle: 'Skicka Direkt Paket (Online vs Ombud)',
+    colWeight: 'Maxvikt',
+    colBrev: 'Brev',
+    colTracked: 'Skicka hem',
+    colOnline: 'Online',
+    colOmbud: 'Ombud',
+    tariffsFootNote: 'Brev max: 2 kg, L ≤ 60 cm, L+B+T ≤ 90 cm (min 14×9 cm). Tjocklek > 3 cm räknas som skrymmande. Paket standard: L ≤ 120 cm, B ≤ 60 cm; >120–150 cm eller rulle/tub ger +125 kr online (+215 kr hos ombud) för Särskild hantering. Max L+2(B+T) ≤ 300 cm.',
+    disclaimerShort: 'Endast för lokal prisberäkning — ej juridisk eller bindande fraktrådgivning. Källa: PostNord Sverige AB tariff 2025–2026 (postnord.se).',
+    printHeading: 'PostNord SE Mått- & Portosammanställning',
+    printGenerated: 'Beräknat lokalt · PostNord Sverige tariff 2025–2026',
+    guideTitle: 'Om PostNord SE Mått & Porto',
+    guideBody1: 'Beräknar svenska inrikes brev (50 g – 2 kg), Spårbart Skicka hem (250 g – 1 kg) samt paket via Skicka Direkt / ombud (1 kg – 20 kg) helt offline med exakt heltalsräkning i ören och millimeter.',
+    guideBody2: 'Varför 3 cm spelar roll: Vanliga brevlådor tar max 3 cm tjocklek. PostNord har bakat in det tidigare skrymmandetillägget i standardportot för frimärkta brev inom 60 cm / L+B+T ≤ 90 cm, men brev över 3 cm behöver ofta hämtas hos ombud och avtalsbrev kan ha skrymmandeavgift. Över 60 cm / 90 cm eller 2 kg krävs paket; över 120 cm längd, 60 cm bredd eller rulle/tub tillkommer Särskild hantering.',
+    pastTitle: 'Versionshistorik',
+    pastCurrent: 'Nuvarande version',
+    pastHint: 'Öppna en fast version i en ny flik med egna inställningar, eller ladda ner dess HTML-fil. Din nuvarande app ändras inte.',
+    openPast: 'Öppna',
+    savePast: 'Ladda ner',
+    pastAll: 'Visa alla versioner',
+    pastLoading: 'Läser in…',
+    pastEmpty: 'Inga tidigare versioner tillgängliga.',
+    pastUnavailable: 'Anslut till internet och öppna versionshistoriken igen för att försöka på nytt.',
+    language: 'Språk',
+    auto: 'Automatisk',
+    help: 'Hjälp & Regler',
+    close: 'Stäng',
+    installApple: 'I Safari trycker du på Dela → Lägg till på hemskärmen → Lägg till.',
+    installAndroid: 'I Chrome öppnar du ⋮-menyn och väljer Installera eller Lägg till på startskärmen. Följ anvisningarna.',
+    download: 'Ladda ner offline-HTML',
+    browserUpdates: 'Webbläsaren söker efter uppdateringar när du öppnar sidan.',
+    updates: 'För att uppdatera den installerade appen väljer du ”Sök efter uppdateringar och installera”. Den nya versionen gäller nästa gång du öppnar appen.',
+    downloadHelp: 'Spara aktuell version som en fristående HTML-fil. Detta uppdaterar inte den installerade appen. Ladda ner igen för en nyare version.',
+    fixedVersion: 'HTML-filen uppdaterar aldrig sig själv, inte heller online. Ladda ner den igen för en nyare version.',
+    author: 'TaiOne låter som Taiwan. Om de här små verktygen gör din dag lite enklare hoppas jag att de också för Taiwan lite närmare ditt hjärta.',
+    feedback: 'Rapportera fel / förslag / önskemål',
+    moreApps: 'Fler appar av TaiOne ↗',
+    moreAppsAria: 'Fler appar av TaiOne (öppnas i ny flik)',
+    share: 'Dela verktyget',
+    shareCopied: 'Länk kopierad.',
+    shareFailed: 'Kunde inte dela eller kopiera länken.',
+    checkUpdate: 'Sök efter uppdateringar och installera',
+    checking: 'Söker…',
+    latest: 'Redan uppdaterad.',
+    updated: 'Uppdatering sparad. Den tillämpas nästa gång du öppnar appen.',
+    updateFailed: 'Uppdateringen misslyckades. Försök igen när du är online.'
   }
 };
 
 function matchLanguage(tag) {
-  if (!tag) return;
-  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
-  if (base === 'zh') {
-    if (parts.includes('hant')) return 'zh-TW';
-    if (parts.includes('hans')) return 'zh-CN';
-    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
-  }
-  if (Object.hasOwn(messages, base)) return base;
+  if (!tag) return null;
+  const clean = String(tag).trim().toLowerCase().replace(/_/g, '-');
+  if (!clean || clean === 'auto') return null;
+  if (clean === 'sv' || clean.startsWith('sv-')) return 'sv';
+  if (clean === 'en' || clean.startsWith('en-')) return 'en';
+  return null;
 }
 
-function detectLanguage(preferences, language) {
-  const primary = preferences?.[0] || language;
+function detectLanguage(languages, fallback) {
+  const primary = Array.isArray(languages) && languages.length ? languages[0] : fallback;
   return matchLanguage(primary) || 'en';
 }
 
-if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { messages, matchLanguage, detectLanguage };
+}
 </script>
 <script>
 'use strict';
 
-const el = id => document.getElementById(id);
-const storageKey = 'se-postnord-size.language';
-const language = el('language');
-const dialog = document.querySelector('dialog');
-const toast = el('toast');
-let toastTimer = 0;
-function showToast(message, durationMs = 1800) {
-  if (!toast) return;
-  clearTimeout(toastTimer);
-  toast.textContent = String(message ?? '');
-  if (typeof toast.showPopover === 'function') {
-    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    try { toast.showPopover(); } catch {}
-  }
-  toast.classList.add('show');
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-    if (typeof toast.hidePopover === 'function') {
-      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    }
-  }, durationMs);
-}
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
-el('version').textContent = RELEASE;
-language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
-
-function translate() {
-  const code = choice || detectLanguage(navigator.languages, navigator.language);
-  const t = messages[code];
-  document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  language.options[0].textContent = t.auto;
-  language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
-  const moreApps = el('moreApps');
-  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
-  const fb = el('feedback');
-  if (fb) {
-    const ver = typeof RELEASE === 'string' ? RELEASE : '';
-    const params = new URLSearchParams({ app: 'se-postnord-size', v: ver, lang: code });
-    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
-  }
-}
-language.onchange = () => {
-  choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
-  if (location.protocol !== 'file:') {
-    const url = new URL(location.href);
-    url.searchParams.delete('lang');
-    history.replaceState(null,'',url);
-  }
-  translate();
+// PostNord Sweden domestic tariff constants (integer öre, mm, grams) — 2025–2026 tariffs.
+const LAW_META = {
+  region: 'SE',
+  taxYear: '2025-2026',
+  effectiveFrom: '2025-01-01',
+  reviewDue: '2026-12-31',
+  authority: 'PostNord Sverige AB',
+  officialUrl: 'https://www.postnord.se/privat/skicka/priser-och-villkor/'
 };
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => dialog.showModal();
-const shareBtn = el('share');
-if (shareBtn) {
-  // For result/interactive apps, move #share to the main page and include a readable summary (R053/R102).
-  shareBtn.onclick = async () => {
-    const code = choice || detectLanguage(navigator.languages, navigator.language);
+
+const BREV_TIERS = [
+  { maxGrams: 50, priceOre: 2200, stamps: 1 },
+  { maxGrams: 100, priceOre: 4400, stamps: 2 },
+  { maxGrams: 250, priceOre: 6600, stamps: 3 },
+  { maxGrams: 500, priceOre: 8800, stamps: 4 },
+  { maxGrams: 1000, priceOre: 13200, stamps: 6 },
+  { maxGrams: 2000, priceOre: 15400, stamps: 7 }
+];
+
+const TRACKED_LETTER_TIERS = [
+  { maxGrams: 250, priceOre: 6100 },
+  { maxGrams: 500, priceOre: 6900 },
+  { maxGrams: 1000, priceOre: 8400 }
+];
+
+const PAKET_TIERS = [
+  { maxGrams: 1000, onlineOre: 10500, ombudOre: 11500 },
+  { maxGrams: 2000, onlineOre: 14500, ombudOre: 15400 },
+  { maxGrams: 3000, onlineOre: 16000, ombudOre: 17000 },
+  { maxGrams: 5000, onlineOre: 19000, ombudOre: 20100 },
+  { maxGrams: 10000, onlineOre: 24500, ombudOre: 25700 },
+  { maxGrams: 15000, onlineOre: 29500, ombudOre: 30400 },
+  { maxGrams: 20000, onlineOre: 34500, ombudOre: 35500 }
+];
+
+const SURCHARGES_ORE = {
+  contractBulky: 2200,
+  specialOnline: 12500,
+  specialOmbud: 21500
+};
+
+const LIMITS_MM = {
+  brevMinL: 140,
+  brevMinW: 90,
+  brevMaxL: 600,
+  brevMaxSum: 900,
+  brevTubeMaxL: 900,
+  brevTubeMaxLD2: 1040,
+  brevBulkyT: 30,
+  brevBulkyW: 250,
+  paketMinL: 150,
+  paketMinT: 15,
+  paketStdL: 1200,
+  paketStdW: 600,
+  paketMaxL: 1500,
+  paketMaxW: 700,
+  paketMaxH: 1150,
+  paketMaxGirth: 3000
+};
+
+const PRESETS = [
+  { id: 'book', weightGrams: 420, lengthCm: 24, widthCm: 17, heightCm: 3.5, shape: 'box' },
+  { id: 'envelope', weightGrams: 45, lengthCm: 22.9, widthCm: 16.2, heightCm: 0.8, shape: 'box' },
+  { id: 'shoebox', weightGrams: 1400, lengthCm: 33, widthCm: 22, heightCm: 12, shape: 'box' },
+  { id: 'poster', weightGrams: 850, lengthCm: 65, widthCm: 8, heightCm: 8, shape: 'tube' },
+  { id: 'moving', weightGrams: 12000, lengthCm: 58, widthCm: 38, heightCm: 35, shape: 'box' }
+];
+
+function parseUtcDateMs(isoDate, endOfDay) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || '').trim());
+  if (!m) return NaN;
+  const y = Number(m[1]);
+  const mo = Number(m[2]) - 1;
+  const d = Number(m[3]);
+  return endOfDay ? Date.UTC(y, mo, d, 23, 59, 59, 999) : Date.UTC(y, mo, d, 0, 0, 0, 0);
+}
+
+function isRateReviewDue(now = Date.now()) {
+  const nowMs = now instanceof Date ? now.getTime() : Number(now);
+  const dueMs = parseUtcDateMs(LAW_META.reviewDue, true);
+  if (!Number.isFinite(nowMs) || !Number.isFinite(dueMs)) return false;
+  return nowMs > dueMs;
+}
+
+function clampNonNegInt(value, max) {
+  const num = Number(value);
+  if (!Number.isFinite(num) || num <= 0) return 0;
+  return Math.min(max, Math.round(num));
+}
+
+function cmToMm(cm) {
+  const num = Number(cm);
+  if (!Number.isFinite(num) || num <= 0) return 0;
+  return Math.min(10000, Math.round(num * 10));
+}
+
+function formatSek(ore, lang = 'en') {
+  const rounded = Math.round(ore);
+  const hasOre = rounded % 100 !== 0;
+  const sek = rounded / 100;
+  try {
+    return new Intl.NumberFormat(lang === 'sv' ? 'sv-SE' : 'en-SE', {
+      minimumFractionDigits: hasOre ? 2 : 0,
+      maximumFractionDigits: hasOre ? 2 : 0
+    }).format(sek) + ' kr';
+  } catch {
+    return (hasOre ? sek.toFixed(2) : String(sek)) + ' kr';
+  }
+}
+
+function formatCmFromMm(mm) {
+  const val = Math.round(mm) / 10;
+  return Number.isInteger(val) ? String(val) : val.toFixed(1);
+}
+
+function findTier(tiers, weightGrams) {
+  for (const tier of tiers) {
+    if (weightGrams <= tier.maxGrams) return tier;
+  }
+  return null;
+}
+
+function evaluateShipment(rawInput) {
+  const weightGrams = clampNonNegInt(rawInput?.weightGrams, 100000);
+  const rawMm = [
+    cmToMm(rawInput?.lengthCm),
+    cmToMm(rawInput?.widthCm),
+    cmToMm(rawInput?.heightCm)
+  ];
+  const sortedMm = rawMm.slice().sort((a, b) => b - a);
+  const [lengthMm, widthMm, heightMm] = sortedMm;
+  const shape = rawInput?.shape === 'tube' ? 'tube' : 'box';
+  const channel = rawInput?.channel === 'ombud' ? 'ombud' : 'online';
+  const includeBulkyFee = Boolean(rawInput?.includeBulkyFee);
+
+  const hasDims = lengthMm > 0 && widthMm > 0 && heightMm > 0;
+  const hasValidInput = weightGrams > 0 && hasDims;
+
+  const sumMm = lengthMm + widthMm + heightMm;
+  const girthMm = lengthMm + 2 * (widthMm + heightMm);
+  const isBulkyThickness = heightMm > LIMITS_MM.brevBulkyT;
+  const isBulkyWidth = widthMm > LIMITS_MM.brevBulkyW;
+  const isBulky = isBulkyThickness || isBulkyWidth || shape === 'tube';
+
+  // Brev (domestic unstamped/stamped letter up to 2 kg)
+  const brevReasons = [];
+  if (!hasValidInput) brevReasons.push('missing_input');
+  if (weightGrams > 2000) brevReasons.push('over_weight_2kg');
+  if (hasDims) {
+    if (shape === 'tube') {
+      const ld2 = lengthMm + 2 * widthMm;
+      if (lengthMm < 100 || ld2 < 170) brevReasons.push('under_min_brev');
+      else if (lengthMm > LIMITS_MM.brevTubeMaxL || ld2 > LIMITS_MM.brevTubeMaxLD2) brevReasons.push('over_dim_brev');
+    } else {
+      if (lengthMm < LIMITS_MM.brevMinL || widthMm < LIMITS_MM.brevMinW) brevReasons.push('under_min_brev');
+      if (lengthMm > LIMITS_MM.brevMaxL || sumMm > LIMITS_MM.brevMaxSum) brevReasons.push('over_dim_brev');
+    }
+  }
+  const brevTier = weightGrams > 0 ? findTier(BREV_TIERS, weightGrams) : null;
+  const brevEligible = hasValidInput && brevReasons.length === 0 && Boolean(brevTier);
+  const brevBaseOre = brevEligible ? brevTier.priceOre : 0;
+  const brevBulkyOre = brevEligible && isBulky && includeBulkyFee ? SURCHARGES_ORE.contractBulky : 0;
+  const brevTotalOre = brevBaseOre + brevBulkyOre;
+  const brevStamps = brevEligible ? brevTier.stamps + (brevBulkyOre > 0 ? 1 : 0) : 0;
+
+  // Spårbart brev / Skicka hem (tracked up to 1 kg, box/envelope online)
+  const trackedReasons = [];
+  if (!hasValidInput) trackedReasons.push('missing_input');
+  if (shape === 'tube') trackedReasons.push('no_tube_tracked');
+  if (weightGrams > 1000) trackedReasons.push('over_weight_1kg');
+  if (hasDims) {
+    if (lengthMm < LIMITS_MM.brevMinL || widthMm < LIMITS_MM.brevMinW) trackedReasons.push('under_min_brev');
+    if (lengthMm > LIMITS_MM.brevMaxL || sumMm > LIMITS_MM.brevMaxSum) trackedReasons.push('over_dim_brev');
+  }
+  const trackedTier = weightGrams > 0 ? findTier(TRACKED_LETTER_TIERS, weightGrams) : null;
+  const trackedEligible = hasValidInput && trackedReasons.length === 0 && Boolean(trackedTier);
+  const trackedTotalOre = trackedEligible ? trackedTier.priceOre : 0;
+
+  // Service Point Paket (online Skicka Direkt & at Ombud, up to 20 kg)
+  const paketReasons = [];
+  if (!hasValidInput) paketReasons.push('missing_input');
+  if (weightGrams > 20000) paketReasons.push('over_weight_20kg');
+  if (hasDims) {
+    if (lengthMm < LIMITS_MM.paketMinL || heightMm < LIMITS_MM.paketMinT) paketReasons.push('under_min_paket');
+    if (
+      lengthMm > LIMITS_MM.paketMaxL ||
+      widthMm > LIMITS_MM.paketMaxW ||
+      heightMm > LIMITS_MM.paketMaxH ||
+      girthMm > LIMITS_MM.paketMaxGirth
+    ) {
+      paketReasons.push('over_dim_paket');
+    }
+  }
+  const paketTier = weightGrams > 0 ? findTier(PAKET_TIERS, weightGrams) : null;
+  const paketEligible = hasValidInput && paketReasons.length === 0 && Boolean(paketTier);
+  const needsSpecialHandling = hasDims && (
+    lengthMm > LIMITS_MM.paketStdL ||
+    widthMm > LIMITS_MM.paketStdW ||
+    shape === 'tube'
+  );
+
+  const paketOnlineBaseOre = paketEligible ? paketTier.onlineOre : 0;
+  const paketOnlineSurchargeOre = paketEligible && needsSpecialHandling ? SURCHARGES_ORE.specialOnline : 0;
+  const paketOnlineTotalOre = paketOnlineBaseOre + paketOnlineSurchargeOre;
+
+  const paketOmbudBaseOre = paketEligible ? paketTier.ombudOre : 0;
+  const paketOmbudSurchargeOre = paketEligible && needsSpecialHandling ? SURCHARGES_ORE.specialOmbud : 0;
+  const paketOmbudTotalOre = paketOmbudBaseOre + paketOmbudSurchargeOre;
+
+  const services = [
+    {
+      id: 'brev',
+      eligible: brevEligible,
+      tracked: false,
+      channel: 'both',
+      tierMaxGrams: brevTier ? brevTier.maxGrams : null,
+      baseOre: brevBaseOre,
+      surchargeOre: brevBulkyOre,
+      totalOre: brevTotalOre,
+      stamps: brevStamps,
+      bulkyFlag: brevEligible && isBulky,
+      reasons: brevReasons
+    },
+    {
+      id: 'tracked',
+      eligible: trackedEligible,
+      tracked: true,
+      channel: 'online',
+      tierMaxGrams: trackedTier ? trackedTier.maxGrams : null,
+      baseOre: trackedTotalOre,
+      surchargeOre: 0,
+      totalOre: trackedTotalOre,
+      stamps: 0,
+      bulkyFlag: trackedEligible && isBulky,
+      reasons: trackedReasons
+    },
+    {
+      id: 'paketOnline',
+      eligible: paketEligible,
+      tracked: true,
+      channel: 'online',
+      tierMaxGrams: paketTier ? paketTier.maxGrams : null,
+      baseOre: paketOnlineBaseOre,
+      surchargeOre: paketOnlineSurchargeOre,
+      totalOre: paketOnlineTotalOre,
+      stamps: 0,
+      specialHandling: paketEligible && needsSpecialHandling,
+      reasons: paketReasons
+    },
+    {
+      id: 'paketOmbud',
+      eligible: paketEligible,
+      tracked: true,
+      channel: 'ombud',
+      tierMaxGrams: paketTier ? paketTier.maxGrams : null,
+      baseOre: paketOmbudBaseOre,
+      surchargeOre: paketOmbudSurchargeOre,
+      totalOre: paketOmbudTotalOre,
+      stamps: 0,
+      specialHandling: paketEligible && needsSpecialHandling,
+      reasons: paketReasons
+    }
+  ];
+
+  const eligibleAll = services.filter(s => s.eligible);
+  const preferredPool = eligibleAll.filter(s => s.channel === 'both' || s.channel === channel);
+  const pickPool = preferredPool.length > 0 ? preferredPool : eligibleAll;
+  const recommended = pickPool.slice().sort((a, b) => {
+    if (a.totalOre !== b.totalOre) return a.totalOre - b.totalOre;
+    return Number(b.tracked) - Number(a.tracked);
+  })[0] || null;
+
+  const cheapestTracked = eligibleAll
+    .filter(s => s.tracked)
+    .sort((a, b) => a.totalOre - b.totalOre)[0] || null;
+
+  const fitsMailbox = hasValidInput && brevEligible && !isBulkyThickness && !isBulkyWidth && shape === 'box';
+
+  return {
+    hasValidInput,
+    weightGrams,
+    dimensionsMm: { length: lengthMm, width: widthMm, height: heightMm },
+    sumMm,
+    girthMm,
+    shape,
+    channel,
+    includeBulkyFee,
+    isBulky,
+    isBulkyThickness,
+    isBulkyWidth,
+    fitsMailbox,
+    needsSpecialHandling,
+    services,
+    recommended,
+    cheapestTracked,
+    onlineSavingsOre: paketEligible ? paketOmbudTotalOre - paketOnlineTotalOre : 0
+  };
+}
+
+const PostNordCalc = {
+  LAW_META,
+  BREV_TIERS,
+  TRACKED_LETTER_TIERS,
+  PAKET_TIERS,
+  SURCHARGES_ORE,
+  LIMITS_MM,
+  PRESETS,
+  isRateReviewDue,
+  cmToMm,
+  formatSek,
+  formatCmFromMm,
+  evaluateShipment
+};
+
+if (typeof window !== 'undefined') window.PostNordCalc = PostNordCalc;
+if (typeof module !== 'undefined' && module.exports) module.exports = PostNordCalc;
+</script>
+<script>
+'use strict';
+
+(() => {
+  const {
+    LAW_META,
+    BREV_TIERS,
+    TRACKED_LETTER_TIERS,
+    PAKET_TIERS,
+    LIMITS_MM,
+    PRESETS,
+    isRateReviewDue,
+    formatSek,
+    formatCmFromMm,
+    evaluateShipment
+  } = window.PostNordCalc;
+
+  const el = id => document.getElementById(id);
+  const STORAGE_KEY = 'se-postnord-size.state.v1';
+  const LANG_KEY = 'se-postnord-size.language';
+
+  const DEFAULT_STATE = () => ({
+    presetId: 'book',
+    weightGrams: 420,
+    weightUnit: 'g',
+    lengthCm: 24,
+    widthCm: 17,
+    heightCm: 3.5,
+    shape: 'box',
+    channel: 'online',
+    includeBulkyFee: false
+  });
+
+  let state = loadState();
+  let undoSnapshot = null;
+  let activeMobileTab = 'calc';
+  let activeDeskTab = 'compare';
+  let toastTimer = 0;
+
+  const language = el('language');
+  const dialog = document.querySelector('dialog');
+  const toast = el('toast');
+  const toastText = el('toastText');
+  const toastUndo = el('toastUndo');
+
+  function loadState() {
+    const base = DEFAULT_STATE();
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return base;
+      return {
+        presetId: typeof parsed.presetId === 'string' ? parsed.presetId : null,
+        weightGrams: Number.isFinite(Number(parsed.weightGrams)) ? Math.max(0, Math.round(Number(parsed.weightGrams))) : base.weightGrams,
+        weightUnit: parsed.weightUnit === 'kg' ? 'kg' : 'g',
+        lengthCm: Number.isFinite(Number(parsed.lengthCm)) ? Math.max(0, Number(parsed.lengthCm)) : base.lengthCm,
+        widthCm: Number.isFinite(Number(parsed.widthCm)) ? Math.max(0, Number(parsed.widthCm)) : base.widthCm,
+        heightCm: Number.isFinite(Number(parsed.heightCm)) ? Math.max(0, Number(parsed.heightCm)) : base.heightCm,
+        shape: parsed.shape === 'tube' ? 'tube' : 'box',
+        channel: parsed.channel === 'ombud' ? 'ombud' : 'online',
+        includeBulkyFee: Boolean(parsed.includeBulkyFee)
+      };
+    } catch {
+      return base;
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {}
+  }
+
+  function currentLang() {
+    return choice || detectLanguage(navigator.languages, navigator.language);
+  }
+
+  function showToast(message, undoState = null) {
+    if (!toast || !toastText) return;
+    clearTimeout(toastTimer);
+    undoSnapshot = undoState;
+    toastText.textContent = String(message || '');
+    if (toastUndo) toastUndo.hidden = !undoSnapshot;
+    if (typeof toast.showPopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      try { toast.showPopover(); } catch {}
+    }
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      if (typeof toast.hidePopover === 'function') {
+        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      }
+      undoSnapshot = null;
+    }, undoState ? 3600 : 1900);
+  }
+
+  if (toastUndo) {
+    toastUndo.onclick = () => {
+      if (!undoSnapshot) return;
+      state = { ...undoSnapshot };
+      undoSnapshot = null;
+      syncInputsFromState();
+      saveState();
+      render();
+      toast.classList.remove('show');
+      if (typeof toast.hidePopover === 'function') {
+        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      }
+    };
+  }
+
+  // Language initialization
+  let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+  try { choice ||= matchLanguage(localStorage.getItem(LANG_KEY)); } catch {}
+  el('version').textContent = RELEASE;
+  language.add(new Option('', 'auto'));
+  for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+  function translate() {
+    const code = currentLang();
     const t = messages[code];
-    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
-    const title = document.title;
-    const summary = url ? `${title} — ${url}` : title;
-    if (typeof navigator.share === 'function') {
+    document.documentElement.lang = code;
+    document.documentElement.dir = 'ltr';
+    language.options[0].textContent = t.auto;
+    language.value = choice || 'auto';
+    for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
+    for (const node of document.querySelectorAll('[data-text]')) {
+      const key = node.dataset.text;
+      if (t[key] != null) node.textContent = t[key];
+    }
+    const moreApps = el('moreApps');
+    if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+    const fb = el('feedback');
+    if (fb) {
+      const ver = typeof RELEASE === 'string' ? RELEASE : '';
+      const params = new URLSearchParams({ app: 'se-postnord-size', v: ver, lang: code });
+      fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+    }
+    renderTariffTables();
+    render();
+  }
+
+  language.onchange = () => {
+    choice = matchLanguage(language.value);
+    try {
+      if (choice) localStorage.setItem(LANG_KEY, choice);
+      else localStorage.removeItem(LANG_KEY);
+    } catch {}
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    }
+    translate();
+  };
+  window.addEventListener('languagechange', () => { if (!choice) translate(); });
+
+  el('help').onclick = () => dialog.showModal();
+
+  const shareBtn = el('share');
+  if (shareBtn) {
+    shareBtn.onclick = async () => {
+      const t = messages[currentLang()];
+      const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+      const title = document.title;
+      const summary = url ? `${title} — ${url}` : title;
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share(url ? { title, text: title, url } : { title, text: title });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(summary);
+          showToast(t.shareCopied);
+          return;
+        } catch {}
+      }
       try {
-        await navigator.share(url ? { title, text: title, url } : { title, text: title });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
+        const area = document.createElement('textarea');
+        area.value = summary;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        showToast(ok ? t.shareCopied : t.shareFailed);
+      } catch {
+        showToast(t.shareFailed);
+      }
+    };
+  }
+
+  function parseDecimal(raw) {
+    const cleaned = String(raw ?? '').trim().replace(/\s+/g, '').replace(',', '.');
+    if (!cleaned) return 0;
+    const val = Number.parseFloat(cleaned);
+    return Number.isFinite(val) && val >= 0 ? val : 0;
+  }
+
+  function formatWeightInput(grams, unit) {
+    if (!grams) return '';
+    if (unit === 'kg') {
+      const kg = grams / 1000;
+      return Number.isInteger(kg) ? String(kg) : String(Number(kg.toFixed(3)));
+    }
+    return String(grams);
+  }
+
+  function formatDimInput(cm) {
+    if (!cm) return '';
+    return Number.isInteger(cm) ? String(cm) : String(Number(cm.toFixed(1)));
+  }
+
+  function syncInputsFromState() {
+    el('weightInput').value = formatWeightInput(state.weightGrams, state.weightUnit);
+    el('weightUnitSuffix').textContent = state.weightUnit;
+    el('dimLength').value = formatDimInput(state.lengthCm);
+    el('dimWidth').value = formatDimInput(state.widthCm);
+    el('dimHeight').value = formatDimInput(state.heightCm);
+    el('bulkyFeeToggle').checked = state.includeBulkyFee;
+
+    el('unitG').classList.toggle('is-selected', state.weightUnit === 'g');
+    el('unitKg').classList.toggle('is-selected', state.weightUnit === 'kg');
+    el('shapeBox').classList.toggle('is-selected', state.shape === 'box');
+    el('shapeTube').classList.toggle('is-selected', state.shape === 'tube');
+    el('chanOnline').classList.toggle('is-selected', state.channel === 'online');
+    el('chanOmbud').classList.toggle('is-selected', state.channel === 'ombud');
+
+    for (const btn of document.querySelectorAll('.preset-chip')) {
+      btn.classList.toggle('is-selected', btn.dataset.preset === state.presetId);
+    }
+    for (const btn of document.querySelectorAll('.qw-btn')) {
+      btn.classList.toggle('is-selected', Number(btn.dataset.grams) === state.weightGrams);
+    }
+  }
+
+  function serviceTitle(id, t) {
+    if (id === 'brev') return t.svcBrevName;
+    if (id === 'tracked') return t.svcTrackedName;
+    if (id === 'paketOnline') return t.svcPaketOnlineName;
+    return t.svcPaketOmbudName;
+  }
+
+  function serviceMeta(id, t) {
+    if (id === 'brev') return t.svcBrevMeta;
+    if (id === 'tracked') return t.svcTrackedMeta;
+    if (id === 'paketOnline') return t.svcPaketOnlineMeta;
+    return t.svcPaketOmbudMeta;
+  }
+
+  function reasonLabel(reasons, t) {
+    const map = {
+      missing_input: t.reasonMissing,
+      over_weight_2kg: t.reasonOver2kg,
+      over_weight_1kg: t.reasonOver1kg,
+      over_weight_20kg: t.reasonOver20kg,
+      under_min_brev: t.reasonUnderMinBrev,
+      over_dim_brev: t.reasonOverDimBrev,
+      no_tube_tracked: t.reasonNoTubeTracked,
+      under_min_paket: t.reasonUnderMinPaket,
+      over_dim_paket: t.reasonOverDimPaket
+    };
+    return reasons.map(r => map[r] || t.noteIneligible).join(' · ');
+  }
+
+  function buildServiceNote(svc, res, t, lang) {
+    if (!svc.eligible) return reasonLabel(svc.reasons, t);
+    const parts = [];
+    if (svc.id === 'brev') {
+      parts.push(svc.stamps === 1 ? t.noteStampSingle : `${svc.stamps} ${t.noteStampsSuffix}`);
+      if (svc.bulkyFlag) {
+        parts.push(res.includeBulkyFee ? t.noteBulkyContract : t.noteBulkyRetail);
+      }
+    } else if (svc.id === 'tracked') {
+      parts.push(res.isBulky ? t.noteTrackedBulky : t.noteStandard);
+    } else if (svc.id === 'paketOnline') {
+      parts.push(svc.specialHandling ? t.noteSpecialOnline : t.noteOnlineSave.replace('{save}', formatSek(res.onlineSavingsOre, lang)));
+    } else if (svc.id === 'paketOmbud') {
+      parts.push(svc.specialHandling ? t.noteSpecialOmbud : t.noteStandard);
+    }
+    return parts.join(' · ');
+  }
+
+  function renderTariffTables() {
+    const lang = currentLang();
+    const brevBody = el('tariffBrevBody');
+    if (brevBody) {
+      brevBody.textContent = '';
+      const trackedMap = new Map(TRACKED_LETTER_TIERS.map(r => [r.maxGrams, r.priceOre]));
+      for (const row of BREV_TIERS) {
+        const tr = document.createElement('tr');
+        const tdW = document.createElement('td');
+        tdW.className = 'tabular';
+        tdW.textContent = row.maxGrams >= 1000 ? `${row.maxGrams / 1000} kg` : `${row.maxGrams} g`;
+        const tdB = document.createElement('td');
+        tdB.className = 'num';
+        tdB.textContent = `${formatSek(row.priceOre, lang)} (${row.stamps})`;
+        const tdT = document.createElement('td');
+        tdT.className = 'num';
+        const trOre = trackedMap.get(row.maxGrams);
+        tdT.textContent = trOre ? formatSek(trOre, lang) : '—';
+        tr.append(tdW, tdB, tdT);
+        brevBody.append(tr);
       }
     }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        await navigator.clipboard.writeText(summary);
-        showToast(t.shareCopied);
-        return;
-      } catch {}
+    const paketBody = el('tariffPaketBody');
+    if (paketBody) {
+      paketBody.textContent = '';
+      for (const row of PAKET_TIERS) {
+        const tr = document.createElement('tr');
+        const tdW = document.createElement('td');
+        tdW.className = 'tabular';
+        tdW.textContent = `${row.maxGrams / 1000} kg`;
+        const tdO = document.createElement('td');
+        tdO.className = 'num';
+        tdO.textContent = formatSek(row.onlineOre, lang);
+        const tdA = document.createElement('td');
+        tdA.className = 'num';
+        tdA.textContent = formatSek(row.ombudOre, lang);
+        tr.append(tdW, tdO, tdA);
+        paketBody.append(tr);
+      }
     }
+  }
+
+  function updateGauge(fillEl, valEl, currentMm, limitMm, warnMm = limitMm) {
+    const pct = limitMm > 0 ? Math.min(100, Math.round((currentMm / limitMm) * 100)) : 0;
+    fillEl.style.width = `${pct}%`;
+    fillEl.classList.remove('is-warn', 'is-over');
+    if (currentMm > limitMm) fillEl.classList.add('is-over');
+    else if (currentMm > warnMm) fillEl.classList.add('is-warn');
+    valEl.textContent = `${formatCmFromMm(currentMm)} cm / ${formatCmFromMm(limitMm)} cm`;
+  }
+
+  function render() {
+    const lang = currentLang();
+    const t = messages[lang];
+    const res = evaluateShipment(state);
+
+    el('rateReviewBanner').hidden = !isRateReviewDue();
+
+    const { length, width, height } = res.dimensionsMm;
+    el('sumValue').textContent = `${formatCmFromMm(res.sumMm)} cm`;
+    el('girthValue').textContent = `${formatCmFromMm(res.girthMm)} cm`;
+    el('sortedDimsLabel').textContent = `${formatCmFromMm(length)} × ${formatCmFromMm(width)} × ${formatCmFromMm(height)} cm`;
+
+    const weightText = res.weightGrams >= 1000
+      ? `${(res.weightGrams / 1000).toFixed(res.weightGrams % 1000 === 0 ? 0 : 2)} kg`
+      : `${res.weightGrams} g`;
+    el('printSpecsLine').textContent = `${weightText} · ${formatCmFromMm(length)} × ${formatCmFromMm(width)} × ${formatCmFromMm(height)} cm · ${state.shape === 'tube' ? t.shapeTube : t.shapeBox}`;
+
+    // Hero + Mobile Summary
+    const rec = res.recommended;
+    const mailboxPill = el('mailboxPill');
+    const msStatus = el('msStatus');
+    const specialPill = el('specialPill');
+    const heroHint = el('heroHint');
+
+    if (rec) {
+      const priceText = formatSek(rec.totalOre, lang);
+      const nameText = serviceTitle(rec.id, t);
+      el('heroService').textContent = nameText;
+      el('heroPrice').textContent = priceText;
+      el('heroSubNote').textContent = buildServiceNote(rec, res, t, lang);
+      el('msService').textContent = nameText;
+      el('msPrice').textContent = priceText;
+      heroHint.hidden = true;
+    } else {
+      el('heroService').textContent = res.hasValidInput ? t.noMatchTitle : t.enterDimsHint;
+      el('heroPrice').textContent = '—';
+      el('heroSubNote').textContent = '';
+      el('msService').textContent = res.hasValidInput ? t.noMatchTitle : t.enterDimsHint;
+      el('msPrice').textContent = '—';
+      heroHint.textContent = res.hasValidInput ? t.noMatchHint : t.enterDimsHint;
+      heroHint.hidden = false;
+    }
+
+    mailboxPill.className = 'status-pill';
+    msStatus.className = 'status-pill';
+    if (!res.hasValidInput) {
+      mailboxPill.textContent = t.reasonMissing;
+      mailboxPill.classList.add('is-neutral');
+      msStatus.textContent = t.reasonMissing;
+      msStatus.classList.add('is-neutral');
+    } else if (!rec) {
+      mailboxPill.textContent = t.overLimitBadge;
+      mailboxPill.classList.add('is-danger');
+      msStatus.textContent = t.overLimitBadge;
+      msStatus.classList.add('is-danger');
+    } else if (res.fitsMailbox) {
+      mailboxPill.textContent = t.mailboxFits;
+      msStatus.textContent = t.mailboxFits;
+    } else if (res.isBulky && res.services[0].eligible) {
+      mailboxPill.textContent = t.mailboxBulky;
+      mailboxPill.classList.add('is-warn');
+      msStatus.textContent = t.mailboxBulky;
+      msStatus.classList.add('is-warn');
+    } else {
+      mailboxPill.textContent = t.mailboxParcel;
+      mailboxPill.classList.add('is-neutral');
+      msStatus.textContent = t.mailboxParcel;
+      msStatus.classList.add('is-neutral');
+    }
+
+    specialPill.hidden = !(res.hasValidInput && res.needsSpecialHandling && res.services[2].eligible);
+    if (!specialPill.hidden) specialPill.textContent = t.specialHandlingBadge;
+
+    // Boundary gauges
+    updateGauge(el('gaugeTBar'), el('gaugeTVal'), height, LIMITS_MM.brevBulkyT, LIMITS_MM.brevBulkyT);
+    const lenLimit = length <= LIMITS_MM.brevMaxL ? LIMITS_MM.brevMaxL
+      : length <= LIMITS_MM.paketStdL ? LIMITS_MM.paketStdL
+      : LIMITS_MM.paketMaxL;
+    updateGauge(el('gaugeLBar'), el('gaugeLVal'), length, lenLimit, LIMITS_MM.paketStdL);
+    const useBrevSum = res.sumMm <= LIMITS_MM.brevMaxSum && length <= LIMITS_MM.brevMaxL && res.weightGrams <= 2000;
+    updateGauge(
+      el('gaugeGBar'),
+      el('gaugeGVal'),
+      useBrevSum ? res.sumMm : res.girthMm,
+      useBrevSum ? LIMITS_MM.brevMaxSum : LIMITS_MM.paketMaxGirth,
+      useBrevSum ? LIMITS_MM.brevMaxSum : LIMITS_MM.paketMaxGirth
+    );
+
+    // Comparison table
+    const tbody = el('compareBody');
+    tbody.textContent = '';
+    for (const svc of res.services) {
+      const tr = document.createElement('tr');
+      if (rec && rec.id === svc.id) tr.classList.add('is-recommended');
+      if (!svc.eligible) tr.classList.add('is-ineligible');
+
+      const tdSvc = document.createElement('td');
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'svc-name';
+      nameSpan.textContent = serviceTitle(svc.id, t);
+      const metaSpan = document.createElement('span');
+      metaSpan.className = 'svc-meta';
+      metaSpan.textContent = serviceMeta(svc.id, t);
+      tdSvc.append(nameSpan, metaSpan);
+
+      const tdNote = document.createElement('td');
+      tdNote.textContent = buildServiceNote(svc, res, t, lang);
+
+      const tdPrice = document.createElement('td');
+      tdPrice.className = 'num svc-price' + (svc.eligible ? '' : ' is-na');
+      tdPrice.dir = 'ltr';
+      tdPrice.textContent = svc.eligible ? formatSek(svc.totalOre, lang) : '—';
+
+      tr.append(tdSvc, tdNote, tdPrice);
+      tbody.append(tr);
+    }
+  }
+
+  function applyMobileTab(tab) {
+    activeMobileTab = tab;
+    const map = {
+      calc: ['tabCalc', 'panelCalc'],
+      compare: ['tabCompare', 'panelCompare'],
+      tariffs: ['tabTariffs', 'panelTariffs']
+    };
+    const isDesktop = matchMedia('(min-width: 960px)').matches;
+    if (isDesktop) return;
+    for (const [key, [btnId, panelId]] of Object.entries(map)) {
+      const active = key === tab;
+      el(btnId).setAttribute('aria-selected', String(active));
+      const panel = el(panelId);
+      panel.classList.toggle('is-active', active);
+      panel.hidden = !active;
+    }
+  }
+
+  function applyDesktopTab(tab) {
+    activeDeskTab = tab;
+    const isDesktop = matchMedia('(min-width: 960px)').matches;
+    if (!isDesktop) return;
+    el('panelCalc').hidden = false;
+    el('panelCalc').classList.add('is-active');
+    const showCompare = tab === 'compare';
+    el('deskTabCompare').setAttribute('aria-selected', String(showCompare));
+    el('deskTabTariffs').setAttribute('aria-selected', String(!showCompare));
+    el('panelCompare').hidden = !showCompare;
+    el('panelTariffs').hidden = showCompare;
+  }
+
+  function syncResponsiveLayout() {
+    if (matchMedia('(min-width: 960px)').matches) {
+      applyDesktopTab(activeDeskTab);
+    } else {
+      applyMobileTab(activeMobileTab);
+    }
+  }
+
+  window.addEventListener('resize', syncResponsiveLayout);
+
+  el('tabCalc').onclick = () => applyMobileTab('calc');
+  el('tabCompare').onclick = () => applyMobileTab('compare');
+  el('tabTariffs').onclick = () => applyMobileTab('tariffs');
+  el('jumpCompareBtn').onclick = () => applyMobileTab('compare');
+  el('deskTabCompare').onclick = () => applyDesktopTab('compare');
+  el('deskTabTariffs').onclick = () => applyDesktopTab('tariffs');
+
+  for (const btn of document.querySelectorAll('.preset-chip')) {
+    btn.onclick = () => {
+      const preset = PRESETS.find(p => p.id === btn.dataset.preset);
+      if (!preset) return;
+      state.presetId = preset.id;
+      state.weightGrams = preset.weightGrams;
+      state.weightUnit = preset.weightGrams >= 1000 ? 'kg' : 'g';
+      state.lengthCm = preset.lengthCm;
+      state.widthCm = preset.widthCm;
+      state.heightCm = preset.heightCm;
+      state.shape = preset.shape;
+      syncInputsFromState();
+      saveState();
+      render();
+    };
+  }
+
+  el('unitG').onclick = () => {
+    state.weightUnit = 'g';
+    syncInputsFromState();
+    saveState();
+  };
+  el('unitKg').onclick = () => {
+    state.weightUnit = 'kg';
+    syncInputsFromState();
+    saveState();
+  };
+
+  for (const btn of document.querySelectorAll('.qw-btn')) {
+    btn.onclick = () => {
+      state.presetId = null;
+      state.weightGrams = Number(btn.dataset.grams);
+      state.weightUnit = state.weightGrams >= 1000 ? 'kg' : 'g';
+      syncInputsFromState();
+      saveState();
+      render();
+    };
+  }
+
+  el('weightInput').oninput = e => {
+    const rawVal = parseDecimal(e.target.value);
+    state.presetId = null;
+    state.weightGrams = Math.min(100000, Math.round(state.weightUnit === 'kg' ? rawVal * 1000 : rawVal));
+    for (const btn of document.querySelectorAll('.preset-chip')) btn.classList.remove('is-selected');
+    for (const btn of document.querySelectorAll('.qw-btn')) {
+      btn.classList.toggle('is-selected', Number(btn.dataset.grams) === state.weightGrams);
+    }
+    saveState();
+    render();
+  };
+
+  for (const [id, key] of [['dimLength', 'lengthCm'], ['dimWidth', 'widthCm'], ['dimHeight', 'heightCm']]) {
+    el(id).oninput = e => {
+      state.presetId = null;
+      state[key] = Math.min(500, parseDecimal(e.target.value));
+      for (const btn of document.querySelectorAll('.preset-chip')) btn.classList.remove('is-selected');
+      saveState();
+      render();
+    };
+  }
+
+  el('shapeBox').onclick = () => { state.presetId = null; state.shape = 'box'; syncInputsFromState(); saveState(); render(); };
+  el('shapeTube').onclick = () => { state.presetId = null; state.shape = 'tube'; syncInputsFromState(); saveState(); render(); };
+  el('chanOnline').onclick = () => { state.channel = 'online'; syncInputsFromState(); saveState(); render(); };
+  el('chanOmbud').onclick = () => { state.channel = 'ombud'; syncInputsFromState(); saveState(); render(); };
+  el('bulkyFeeToggle').onchange = e => { state.includeBulkyFee = Boolean(e.target.checked); saveState(); render(); };
+
+  el('resetBtn').onclick = () => {
+    const prev = { ...state };
+    state = DEFAULT_STATE();
+    syncInputsFromState();
+    saveState();
+    render();
+    showToast(messages[currentLang()].resetToast, prev);
+  };
+
+  el('copyBtn').onclick = async () => {
+    const lang = currentLang();
+    const t = messages[lang];
+    const res = evaluateShipment(state);
+    const { length, width, height } = res.dimensionsMm;
+    const lines = [
+      `${t.appTitle} (${LAW_META.region} ${LAW_META.taxYear})`,
+      `${t.weightLabel}: ${res.weightGrams} g | ${formatCmFromMm(length)}×${formatCmFromMm(width)}×${formatCmFromMm(height)} cm`,
+      res.recommended
+        ? `${t.recLabel}: ${serviceTitle(res.recommended.id, t)} — ${formatSek(res.recommended.totalOre, lang)} (${buildServiceNote(res.recommended, res, t, lang)})`
+        : `${t.noMatchTitle}`,
+      t.disclaimerShort
+    ];
+    const text = lines.join('\n');
     try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(text);
+        showToast(t.copiedToast);
+        return;
+      }
       const area = document.createElement('textarea');
-      area.value = summary;
+      area.value = text;
       area.setAttribute('readonly', '');
       area.style.position = 'fixed';
       area.style.opacity = '0';
@@ -913,20 +2375,20 @@ if (shareBtn) {
       area.select();
       const ok = document.execCommand('copy');
       area.remove();
-      showToast(ok ? t.shareCopied : t.shareFailed);
+      showToast(ok ? t.copiedToast : t.copyFailedToast);
     } catch {
-      showToast(t.shareFailed);
+      showToast(t.copyFailedToast);
     }
   };
-}
-translate();
 
-// Replace this demo with the actual tool.
-let count = 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+  el('printBtn').onclick = () => {
+    if (typeof window.print === 'function') window.print();
+  };
+
+  syncInputsFromState();
+  translate();
+  syncResponsiveLayout();
+})();
 </script>
 </body>
 </html>
